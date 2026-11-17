@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+  <rect width="1000" height="760" fill="#F8F0E3"/>
+  <text x="52" y="55" fill="#1A2238" font-family="Arial,sans-serif" font-size="28" font-weight="700">Asesor de fragancias · ejemplo de conversación</text>
+  <text x="52" y="84" fill="#62666E" font-family="Arial,sans-serif" font-size="15">Maqueta de la experiencia en celular. Los productos y precios son ejemplos del catálogo local.</text>
+
+  <g transform="translate(54 112)">
+    <rect width="421" height="602" rx="27" fill="#FFF" stroke="#D9CFBA" stroke-width="2"/>
+    <rect width="421" height="72" rx="27" fill="#1A2238"/>
+    <rect y="50" width="421" height="22" fill="#1A2238"/>
+    <circle cx="37" cy="36" r="17" fill="#D4AF37"/>
+    <text x="30" y="42" fill="#FFF" font-family="Arial,sans-serif" font-size="17" font-weight="700">✦</text>
+    <text x="66" y="32" fill="#FFF" font-family="Arial,sans-serif" font-size="19" font-weight="700">Asesor de fragancias</text>
+    <text x="66" y="53" fill="#CFD3DB" font-family="Arial,sans-serif" font-size="12">Te ayudo a elegir entre los productos del catálogo</text>
+    <text x="26" y="107" fill="#8A6B1F" font-family="Arial,sans-serif" font-size="12" font-weight="700">PASO 1 · ESCRIBÍ COMO HABLÁS</text>
+    <rect x="75" y="131" width="321" height="56" rx="18" fill="#1A2238"/>
+    <text x="92" y="155" fill="#FFF" font-family="Arial,sans-serif" font-size="15">Quiero un perfume fresco para</text>
+    <text x="92" y="175" fill="#FFF" font-family="Arial,sans-serif" font-size="15">el verano</text>
+    <rect x="25" y="208" width="334" height="108" rx="18" fill="#F8F0E3"/>
+    <text x="44" y="240" fill="#1A2238" font-family="Arial,sans-serif" font-size="16" font-weight="700">¡Dale! ¿Para quién lo buscás?</text>
+    <text x="44" y="267" fill="#4E5666" font-family="Arial,sans-serif" font-size="14">Así te muestro opciones más útiles.</text>
+    <rect x="43" y="282" width="90" height="25" rx="12" fill="#FFF" stroke="#B69A5A"/>
+    <text x="57" y="299" fill="#1A2238" font-family="Arial,sans-serif" font-size="12">Masculino</text>
+    <rect x="141" y="282" width="88" height="25" rx="12" fill="#FFF" stroke="#B69A5A"/>
+    <text x="155" y="299" fill="#1A2238" font-family="Arial,sans-serif" font-size="12">Femenino</text>
+    <rect x="237" y="282" width="72" height="25" rx="12" fill="#FFF" stroke="#B69A5A"/>
+    <text x="252" y="299" fill="#1A2238" font-family="Arial,sans-serif" font-size="12">Unisex</text>
+    <text x="26" y="376" fill="#6B7280" font-family="Arial,sans-serif" font-size="13">También podés responder con tus palabras.</text>
+    <rect x="24" y="517" width="373" height="56" rx="20" fill="#FFF" stroke="#D8CAB0" stroke-width="2"/>
+    <text x="42" y="550" fill="#9AA0A7" font-family="Arial,sans-serif" font-size="14">Escribí tu respuesta...</text>
+    <circle cx="365" cy="545" r="18" fill="#D4AF37"/>
+    <text x="358" y="551" fill="#FFF" font-family="Arial,sans-serif" font-size="18">➜</text>
+  </g>
+
+  <g transform="translate(525 112)">
+    <rect width="421" height="602" rx="27" fill="#FFF" stroke="#D9CFBA" stroke-width="2"/>
+    <rect width="421" height="72" rx="27" fill="#1A2238"/>
+    <rect y="50" width="421" height="22" fill="#1A2238"/>
+    <circle cx="37" cy="36" r="17" fill="#D4AF37"/>
+    <text x="30" y="42" fill="#FFF" font-family="Arial,sans-serif" font-size="17" font-weight="700">✦</text>
+    <text x="66" y="32" fill="#FFF" font-family="Arial,sans-serif" font-size="19" font-weight="700">Asesor de fragancias</text>
+    <text x="66" y="53" fill="#CFD3DB" font-family="Arial,sans-serif" font-size="12">3 opciones para vos</text>
+    <text x="26" y="107" fill="#8A6B1F" font-family="Arial,sans-serif" font-size="12" font-weight="700">PASO 2 · RECOMENDACIONES</text>
+    <rect x="112" y="126" width="284" height="42" rx="17" fill="#1A2238"/>
+    <text x="128" y="152" fill="#FFF" font-family="Arial,sans-serif" font-size="14">Masculino, hasta $50.000</text>
+    <text x="25" y="207" fill="#1A2238" font-family="Arial,sans-serif" font-size="16" font-weight="700">Estas opciones van bien con calor:</text>
+
+    <rect x="24" y="226" width="373" height="134" rx="17" fill="#FBF8F1" stroke="#E6DCC8"/>
+    <rect x="38" y="239" width="79" height="106" rx="9" fill="#ECE9E2"/>
+    <rect x="63" y="249" width="29" height="10" rx="2" fill="#3A5B68"/>
+    <rect x="54" y="259" width="47" height="69" rx="7" fill="#6A9EAC" stroke="#3A5B68"/>
+    <rect x="59" y="280" width="37" height="27" rx="2" fill="#D5E8E9"/>
+    <text x="65" y="297" fill="#365665" font-family="Arial,sans-serif" font-size="9" font-weight="700">AQUA</text>
+    <text x="130" y="255" fill="#1A2238" font-family="Arial,sans-serif" font-size="15" font-weight="700">Victorious Aqua</text>
+    <text x="130" y="275" fill="#8A6B1F" font-family="Arial,sans-serif" font-size="14" font-weight="700">$50.000 · 100 ml</text>
+    <text x="130" y="296" fill="#4E5666" font-family="Arial,sans-serif" font-size="12">Acuático y fresco; la ficha lo</text>
+    <text x="130" y="313" fill="#4E5666" font-family="Arial,sans-serif" font-size="12">describe para primavera/verano.</text>
+    <rect x="130" y="325" width="103" height="25" rx="12" fill="#1A2238"/>
+    <text x="148" y="342" fill="#FFF" font-family="Arial,sans-serif" font-size="12">Ver perfume</text>
+    <text x="258" y="342" fill="#62666E" font-family="Arial,sans-serif" font-size="11">Por pedido</text>
+
+    <rect x="24" y="374" width="373" height="127" rx="17" fill="#FBF8F1" stroke="#E6DCC8"/>
+    <rect x="38" y="387" width="79" height="100" rx="9" fill="#ECE9E2"/>
+    <rect x="63" y="395" width="29" height="10" rx="2" fill="#2D3E62"/>
+    <rect x="54" y="405" width="47" height="65" rx="7" fill="#607AA6" stroke="#2D3E62"/>
+    <rect x="59" y="426" width="37" height="25" rx="2" fill="#D7E1F1"/>
+    <text x="64" y="442" fill="#2D3E62" font-family="Arial,sans-serif" font-size="9" font-weight="700">BLUE</text>
+    <text x="130" y="405" fill="#1A2238" font-family="Arial,sans-serif" font-size="15" font-weight="700">Horse Blue</text>
+    <text x="130" y="425" fill="#8A6B1F" font-family="Arial,sans-serif" font-size="14" font-weight="700">$45.000 · 90 ml</text>
+    <text x="130" y="446" fill="#4E5666" font-family="Arial,sans-serif" font-size="12">Aroma marino y amaderado;</text>
+    <text x="130" y="463" fill="#4E5666" font-family="Arial,sans-serif" font-size="12">la ficha lo propone para verano.</text>
+    <rect x="130" y="473" width="103" height="24" rx="12" fill="#1A2238"/>
+    <text x="148" y="490" fill="#FFF" font-family="Arial,sans-serif" font-size="12">Ver perfume</text>
+    <text x="258" y="490" fill="#62666E" font-family="Arial,sans-serif" font-size="11">Por pedido</text>
+
+    <text x="27" y="535" fill="#6B7280" font-family="Arial,sans-serif" font-size="12">Podés pedir más opciones o cambiar tu presupuesto.</text>
+    <rect x="24" y="548" width="373" height="39" rx="16" fill="#FFF" stroke="#D8CAB0" stroke-width="2"/>
+    <text x="42" y="573" fill="#9AA0A7" font-family="Arial,sans-serif" font-size="13">Por ejemplo: algo más cítrico...</text>
+  </g>
+</svg>
