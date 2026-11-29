@@ -43,6 +43,7 @@ export function rowToInput(row: PerfumeRow): {
   isFeatured: boolean;
 } {
   const input: PerfumeInput = {
+    ...(row.supplier_product_id ? { supplierProductId: row.supplier_product_id } : {}),
     name: row.name,
     brand: row.brand,
     price: row.price === null ? "Consultar" : row.price,

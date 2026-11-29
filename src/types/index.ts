@@ -87,6 +87,8 @@ export type PerfumeIntensity = "suave" | "media" | "intensa";
 
 export interface Perfume {
   id: number;
+  /** Stable ID from RED YVES; survives reordered imports and price updates. */
+  supplierProductId?: number;
   name: string;
   brand: string;
   price: number | "Consultar";
@@ -133,6 +135,7 @@ export type PerfumeInput = Omit<
 
 export interface PerfumeRow {
   id: number;
+  supplier_product_id?: number | null;
   name: string;
   brand: string;
   price: number | null;

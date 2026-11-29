@@ -8,24 +8,24 @@ Ayudar a clientes y al dueño a elegir entre los productos vigentes del catálog
 
 - Un panel público de conversación dentro del catálogo, accesible en celular y computadora. El mismo panel sirve al dueño cuando inició sesión.
 - Campo de texto libre y ejemplos iniciales. El asesor conserva las preferencias durante la charla y permite cambiarlas con un mensaje posterior.
-- Interpretación de género, temporada o clima, momento del día, ocasión, perfil aromático, notas nombradas y precio máximo. Las dimensiones se pueden combinar.
+- Interpretación local por reglas y sinónimos conocidos de género, temporada o clima, momento del día, ocasión, perfil aromático, notas nombradas y precio máximo. Las dimensiones se pueden combinar. No usa una API de IA y no promete entender cualquier redacción.
 - Una repregunta por vez cuando falta un dato que cambie materialmente las opciones. Respuestas rápidas mediante botones y posibilidad de contestar por texto.
 - Hasta cinco productos vigentes, con nombre, foto, precio o «Consultar», motivo verificable, estado «Por pedido» y acceso al detalle o WhatsApp.
 - Perfumes de todas las líneas en consultas de uso personal. Productos Home solo cuando se pidan aromas para ambientes; accesorios solo cuando se pidan accesorios. Los probadores pueden recomendarse si el pedido menciona probar, tamaño chico o presupuesto compatible.
-- Controles exclusivos de la sesión administrativa: «Encaja», «No encaja» y «Se vendió», con nota opcional. No se infiere una venta a partir de clics públicos.
+- Controles exclusivos de la sesión administrativa: «Encaja», «No encaja» y «Se vendió». No se infiere una venta a partir de clics públicos.
 - Sin API de IA ni entrenamiento de un modelo. «Aprender» significa incorporar automáticamente los productos nuevos del catálogo y ajustar el ranking con las señales del dueño.
 
 ## Conversación
 
 El mensaje inicial invita a describir la necesidad sin obligar a seguir un formulario. Ejemplos: «fresco para verano», «para oficina», «dulce para una fiesta», «regalo de menos de $50.000».
 
-El intérprete reconoce expresiones habituales y sus sinónimos. Si recibe «para verano» sin género, pregunta «¿Masculino, femenino o unisex?» antes de recomendar. Si recibe varios datos suficientes, muestra productos directamente. Una corrección como «mejor algo menos dulce» modifica las preferencias anteriores y vuelve a buscar. Cuando no puede interpretar la consulta, lo dice y ofrece ejemplos concretos. No simula comprender preguntas fuera del vocabulario previsto.
+El intérprete reconoce expresiones habituales y sus sinónimos mediante reglas locales. Si recibe «para verano» sin género, pregunta «¿Masculino, femenino o unisex?» antes de recomendar. Si recibe varios datos suficientes, muestra productos directamente. Una corrección como «mejor algo menos dulce» modifica las preferencias anteriores y vuelve a buscar. Cuando no puede interpretar la consulta, lo dice y ofrece ejemplos concretos. No simula comprender preguntas fuera del vocabulario previsto.
 
 Las restricciones explícitas de presupuesto y tipo de producto se respetan. Cuando no hay coincidencias, el asesor explica qué restricción impide encontrar opciones y propone ampliar una preferencia; no incluye silenciosamente artículos que la incumplen.
 
 ## Selección y explicación
 
-Un módulo puro e independiente de React interpreta la consulta y puntúa productos del catálogo ya cargado. Para cada producto considera:
+Un módulo puro e independiente de React interpreta la consulta y puntúa productos del catálogo ya cargado. No modifica las fichas. Para cada producto considera:
 
 1. Menciones explícitas de temporada, clima y ocasión en la descripción.
 2. Familia olfativa y notas de salida, corazón y fondo, con reglas de afinidad por contexto. Por ejemplo, frescura cítrica o acuática suma para calor; una consulta de noche de verano combina frescura con carácter, sin tratar «noche» como sinónimo automático de invierno.
@@ -36,15 +36,15 @@ La etiqueta derivada `season` puede sumar como señal secundaria, pero no determ
 
 ## Aprendizaje con la experiencia del dueño
 
-Cada acción interna guarda producto, contexto interpretado, señal, nota opcional y fecha. «Encaja» sube moderadamente la prioridad en contextos similares; «No encaja» la baja; «Se vendió» la sube más. Las notas permiten recordar el motivo y revisar decisiones, pero el texto libre de la nota no altera automáticamente el ranking.
+Cada acción interna guarda producto, contexto interpretado, señal y fecha. «Encaja» sube moderadamente la prioridad en contextos similares; «No encaja» la baja; «Se vendió» la sube más.
 
 El vínculo entre feedback y producto usa una clave estable independiente del ID de la fila de Supabase. Para artículos importados de Red Yves, la clave se basa en el identificador del proveedor; para artículos manuales, en una clave persistida al crearlos. Esto conserva las señales si una sincronización reemplaza las filas de productos. Si un producto deja de estar en el catálogo, no se recomienda aunque tenga feedback histórico.
 
-El feedback crudo y las notas solo son legibles y editables por el dueño autenticado. Los clientes reciben únicamente los puntajes agregados necesarios para ordenar resultados. La cantidad de señales se limita en el cálculo para evitar que unas pocas ventas dominen todas las recomendaciones.
+El feedback crudo solo puede insertarlo el dueño autenticado. Los clientes reciben únicamente los puntajes agregados necesarios para ordenar resultados. La cantidad de señales se limita en el cálculo para evitar que unas pocas ventas dominen todas las recomendaciones.
 
 ## Datos y límites operativos
 
-El catálogo vigente de Supabase es la fuente para los productos; el modo local de revisión usa los datos de `src/data`. La sincronización con Red Yves incorpora nuevos productos sin volver a entrenar nada. Si el catálogo no carga, el panel informa que no puede recomendar en ese momento. Si las señales de aprendizaje no cargan, el asesor sigue funcionando con las fichas y muestra recomendaciones base.
+El catálogo vigente de Supabase es la fuente para los productos; el modo local de revisión usa los datos de `src/data`. La sincronización con Red Yves incorpora productos vigentes sin volver a entrenar nada. Si el catálogo no carga, el panel informa que no puede recomendar en ese momento. Si las señales de aprendizaje no cargan, el asesor sigue funcionando con las fichas y muestra recomendaciones base. Al carecer de IA generativa, las consultas que no coincidan con el vocabulario previsto piden reformulación.
 
 No existe hoy un registro histórico de ventas por producto. El aprendizaje empieza con las marcas que haga el dueño desde esta función. La primera versión no atribuye ventas automáticamente ni cobra dentro del chat.
 

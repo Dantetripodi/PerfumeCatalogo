@@ -17,6 +17,7 @@
  *
  * Usage:
  *   npm run sync-catalog -- --dry-run   # report what would change, write nothing
+ *   npm run sync-catalog -- --add-only  # insert local products missing remotely; preserve existing rows
  *   SYNC_FORCE=true npm run sync-catalog # wipe the table and reinsert
  */
 import * as dotenv from "dotenv";
@@ -31,6 +32,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 dotenv.config({ path: join(ROOT, ".env.local") });
 
 const DRY_RUN = process.argv.includes("--dry-run");
+const ADD_ONLY = process.argv.includes("--add-only");
+const RECONCILE = process.argv.includes("--reconcile");
 const FORCE = process.env.SYNC_FORCE === "true";
 
 const supabaseUrl = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
@@ -50,6 +53,7 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 });
 
 interface PerfumeRowInsert {
+  supplier_product_id: number | null;
   name: string;
   brand: string;
   price: number | null;
@@ -67,6 +71,7 @@ interface PerfumeRowInsert {
 
 function toRow(perfume: Perfume): PerfumeRowInsert {
   return {
+    supplier_product_id: perfume.supplierProductId ?? null,
     name: perfume.name,
     brand: perfume.brand,
     price: perfume.price === "Consultar" ? null : Number(perfume.price),
@@ -81,6 +86,16 @@ function toRow(perfume: Perfume): PerfumeRowInsert {
     variants: perfume.variants?.length ? perfume.variants : null,
     variant_label: perfume.variants?.length ? perfume.variantLabel ?? "Opciones" : null,
   };
+}
+
+function nameKey(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 async function main() {
@@ -115,6 +130,126 @@ async function main() {
   }
 
   console.log(`\nRemote table: ${existing ?? 0} rows`);
+
+  if (RECONCILE) {
+    const { data: existingRows, error: rowsError } = await supabase
+      .from("perfumes")
+      .select("id,name,collection,is_featured,supplier_product_id");
+    if (rowsError || !existingRows) {
+      console.error(`\nCould not read existing products: ${rowsError?.message ?? "unknown error"}`);
+      process.exit(1);
+    }
+
+    const remoteByKey = new Map<string, typeof existingRows[number][]>();
+    const remoteBySupplier = new Map<number, typeof existingRows[number][]>();
+    for (const row of existingRows) {
+      const productKey = `${String(row.collection ?? "")}:${nameKey(String(row.name ?? ""))}`;
+      remoteByKey.set(productKey, [...(remoteByKey.get(productKey) ?? []), row]);
+      if (row.supplier_product_id) remoteBySupplier.set(row.supplier_product_id, [...(remoteBySupplier.get(row.supplier_product_id) ?? []), row]);
+    }
+
+    const updates: Array<{ id: number; row: PerfumeRowInsert }> = [];
+    const inserts: PerfumeRowInsert[] = [];
+    for (const perfume of perfumes) {
+      const productKey = `${perfume.collection}:${nameKey(perfume.name)}`;
+      const match = (perfume.supplierProductId ? remoteBySupplier.get(perfume.supplierProductId)?.shift() : undefined)
+        ?? remoteByKey.get(productKey)?.shift();
+      const row = toRow(perfume);
+      if (match) {
+        const nameMatches = remoteByKey.get(`${String(match.collection)}:${nameKey(String(match.name))}`);
+        if (nameMatches) {
+          const index = nameMatches.findIndex(candidate => candidate.id === match.id);
+          if (index >= 0) nameMatches.splice(index, 1);
+        }
+        if (match.supplier_product_id) {
+          const supplierMatches = remoteBySupplier.get(match.supplier_product_id);
+          if (supplierMatches) {
+            const index = supplierMatches.findIndex(candidate => candidate.id === match.id);
+            if (index >= 0) supplierMatches.splice(index, 1);
+          }
+        }
+        updates.push({ id: Number(match.id), row: { ...row, is_featured: Boolean(match.is_featured) } });
+      }
+      else inserts.push(row);
+    }
+
+    console.log(`\nReconcile: ${updates.length} updates, ${inserts.length} inserts; ${existingRows.length - updates.length} remote rows kept.`);
+    if (DRY_RUN) {
+      console.log("Dry run — no rows were written.");
+      return;
+    }
+    for (const update of updates) {
+      const { id, ...payload } = update;
+      const { error: updateError } = await supabase.from("perfumes").update({ ...payload, updated_at: new Date().toISOString() }).eq("id", id);
+      if (updateError) {
+        console.error(`Update failed for product ${id}: ${updateError.message}`);
+        process.exit(1);
+      }
+    }
+    for (let start = 0; start < inserts.length; start += 200) {
+      const { error: insertError } = await supabase.from("perfumes").insert(inserts.slice(start, start + 200));
+      if (insertError) {
+        console.error(`Insert failed at row ${start}: ${insertError.message}`);
+        process.exit(1);
+      }
+    }
+    console.log(`Reconcile complete: ${updates.length} updated, ${inserts.length} inserted.`);
+    return;
+  }
+
+  if (ADD_ONLY) {
+    const { data: existingRows, error: rowsError } = await supabase
+      .from("perfumes")
+      .select("name");
+
+    if (rowsError || !existingRows) {
+      console.error(`\nCould not read existing product names: ${rowsError?.message ?? "unknown error"}`);
+      process.exit(1);
+    }
+
+    const knownNames = new Set(existingRows.map(row => nameKey(String(row.name ?? ""))));
+    const toInsert = perfumes.filter(perfume => {
+      const key = nameKey(perfume.name);
+      if (knownNames.has(key)) return false;
+      knownNames.add(key);
+      return true;
+    });
+
+    console.log(`\nAdd-only sync: ${toInsert.length} products missing remotely.`);
+    if (DRY_RUN) {
+      for (const perfume of toInsert) console.log(`  + ${perfume.name} (${perfume.collection})`);
+      console.log("\nDry run — no rows were written.");
+      return;
+    }
+
+    if (toInsert.length === 0) {
+      console.log("\nCatalog already contains every local product.");
+      return;
+    }
+
+    const rows = toInsert.map(toRow);
+    const CHUNK = 200;
+    let inserted = 0;
+    for (let start = 0; start < rows.length; start += CHUNK) {
+      const { error: insertError } = await supabase.from("perfumes").insert(rows.slice(start, start + CHUNK));
+      if (insertError) {
+        console.error(`  Insert failed at row ${start}: ${insertError.message}`);
+        process.exit(1);
+      }
+      inserted += Math.min(CHUNK, rows.length - start);
+      console.log(`  ${inserted}/${rows.length}`);
+    }
+
+    const { count: final, error: finalError } = await supabase
+      .from("perfumes")
+      .select("*", { count: "exact", head: true });
+    if (finalError) {
+      console.error(`\nRows were inserted, but the final count could not be read: ${finalError.message}`);
+      process.exit(1);
+    }
+    console.log(`\nDone. Inserted ${inserted} new products; remote table now has ${final ?? "an unknown number of"} rows.`);
+    return;
+  }
 
   if (DRY_RUN) {
     console.log(`\nDry run — would replace ${existing ?? 0} remote rows with ${perfumes.length} local ones.`);
