@@ -6,6 +6,7 @@
 create table if not exists public.perfumes (
   id           bigint generated always as identity primary key,
   supplier_product_id bigint,
+  supplier_availability text not null default 'unknown' check (supplier_availability in ('available', 'out-of-stock', 'not-listed', 'unknown')),
   name         text        not null,
   brand        text        not null,
   price        numeric,                                   -- NULL means "Consultar"
@@ -91,6 +92,10 @@ create policy "admin delete images"
 alter table public.perfumes add column if not exists variants jsonb;
 alter table public.perfumes add column if not exists variant_label text;
 alter table public.perfumes add column if not exists supplier_product_id bigint;
+alter table public.perfumes add column if not exists supplier_availability text not null default 'unknown';
+alter table public.perfumes drop constraint if exists perfumes_supplier_availability_check;
+alter table public.perfumes add constraint perfumes_supplier_availability_check
+  check (supplier_availability in ('available', 'out-of-stock', 'not-listed', 'unknown'));
 
 -- 5) Owner feedback for the rules-based fragrance advisor.
 create table if not exists public.perfume_advisor_feedback (

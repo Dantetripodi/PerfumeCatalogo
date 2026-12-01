@@ -54,6 +54,7 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 
 interface PerfumeRowInsert {
   supplier_product_id: number | null;
+  supplier_availability: NonNullable<Perfume["supplierAvailability"]>;
   name: string;
   brand: string;
   price: number | null;
@@ -72,6 +73,7 @@ interface PerfumeRowInsert {
 function toRow(perfume: Perfume): PerfumeRowInsert {
   return {
     supplier_product_id: perfume.supplierProductId ?? null,
+    supplier_availability: perfume.supplierAvailability ?? "unknown",
     name: perfume.name,
     brand: perfume.brand,
     price: perfume.price === "Consultar" ? null : Number(perfume.price),
@@ -96,6 +98,16 @@ function nameKey(name: string): string {
     .replace(/[’']/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+}
+
+function supplierIdFromImage(imageUrl: unknown): number | null {
+  if (typeof imageUrl !== "string" || !imageUrl.startsWith("/imagenes/redyves/")) return null;
+  const match = /-(\d+)\.(?:webp|jpe?g|png)$/i.exec(imageUrl);
+  return match ? Number(match[1]) : null;
+}
+
+function supplierIdFromRow(row: { supplier_product_id?: number | null; image_url?: string | null }): number | null {
+  return row.supplier_product_id ?? supplierIdFromImage(row.image_url);
 }
 
 async function main() {
@@ -134,7 +146,7 @@ async function main() {
   if (RECONCILE) {
     const { data: existingRows, error: rowsError } = await supabase
       .from("perfumes")
-      .select("id,name,collection,is_featured,supplier_product_id");
+      .select("id,name,collection,is_featured,supplier_product_id,image_url,supplier_availability");
     if (rowsError || !existingRows) {
       console.error(`\nCould not read existing products: ${rowsError?.message ?? "unknown error"}`);
       process.exit(1);
@@ -145,15 +157,17 @@ async function main() {
     for (const row of existingRows) {
       const productKey = `${String(row.collection ?? "")}:${nameKey(String(row.name ?? ""))}`;
       remoteByKey.set(productKey, [...(remoteByKey.get(productKey) ?? []), row]);
-      if (row.supplier_product_id) remoteBySupplier.set(row.supplier_product_id, [...(remoteBySupplier.get(row.supplier_product_id) ?? []), row]);
+      const supplierProductId = supplierIdFromRow(row);
+      if (supplierProductId) remoteBySupplier.set(supplierProductId, [...(remoteBySupplier.get(supplierProductId) ?? []), row]);
     }
 
     const updates: Array<{ id: number; row: PerfumeRowInsert }> = [];
     const inserts: PerfumeRowInsert[] = [];
     for (const perfume of perfumes) {
       const productKey = `${perfume.collection}:${nameKey(perfume.name)}`;
-      const match = (perfume.supplierProductId ? remoteBySupplier.get(perfume.supplierProductId)?.shift() : undefined)
-        ?? remoteByKey.get(productKey)?.shift();
+      const exactMatch = remoteByKey.get(productKey)?.shift();
+      const match = exactMatch
+        ?? (perfume.supplierProductId ? remoteBySupplier.get(perfume.supplierProductId)?.shift() : undefined);
       const row = toRow(perfume);
       if (match) {
         const nameMatches = remoteByKey.get(`${String(match.collection)}:${nameKey(String(match.name))}`);
@@ -161,8 +175,9 @@ async function main() {
           const index = nameMatches.findIndex(candidate => candidate.id === match.id);
           if (index >= 0) nameMatches.splice(index, 1);
         }
-        if (match.supplier_product_id) {
-          const supplierMatches = remoteBySupplier.get(match.supplier_product_id);
+        const matchSupplierId = supplierIdFromRow(match);
+        if (matchSupplierId) {
+          const supplierMatches = remoteBySupplier.get(matchSupplierId);
           if (supplierMatches) {
             const index = supplierMatches.findIndex(candidate => candidate.id === match.id);
             if (index >= 0) supplierMatches.splice(index, 1);
@@ -173,16 +188,22 @@ async function main() {
       else inserts.push(row);
     }
 
-    console.log(`\nReconcile: ${updates.length} updates, ${inserts.length} inserts; ${existingRows.length - updates.length} remote rows kept.`);
+    // Preserve old supplier rows for reference, but make them non-orderable
+    // when their source image identifies a product the refreshed catalog no
+    // longer imports (including duplicate legacy rows for the same source ID).
+    const staleSupplierRows = [...remoteByKey.values()].flat().filter(row => supplierIdFromRow(row) !== null);
+
+    console.log(`\nReconcile: ${updates.length} updates, ${inserts.length} inserts, ${staleSupplierRows.length} supplier rows marked not-listed; ${existingRows.length - updates.length - staleSupplierRows.length} other remote rows kept.`);
     if (DRY_RUN) {
       console.log("Dry run — no rows were written.");
       return;
     }
     for (const update of updates) {
-      const { id, ...payload } = update;
-      const { error: updateError } = await supabase.from("perfumes").update({ ...payload, updated_at: new Date().toISOString() }).eq("id", id);
+      const { error: updateError } = await supabase.from("perfumes")
+        .update({ ...update.row, updated_at: new Date().toISOString() })
+        .eq("id", update.id);
       if (updateError) {
-        console.error(`Update failed for product ${id}: ${updateError.message}`);
+        console.error(`Update failed for product ${update.id}: ${updateError.message}`);
         process.exit(1);
       }
     }
@@ -193,7 +214,17 @@ async function main() {
         process.exit(1);
       }
     }
-    console.log(`Reconcile complete: ${updates.length} updated, ${inserts.length} inserted.`);
+    for (const row of staleSupplierRows) {
+      if (row.supplier_availability === "not-listed") continue;
+      const { error: staleError } = await supabase.from("perfumes")
+        .update({ supplier_availability: "not-listed", updated_at: new Date().toISOString() })
+        .eq("id", row.id);
+      if (staleError) {
+        console.error(`Could not mark stale supplier product ${row.id}: ${staleError.message}`);
+        process.exit(1);
+      }
+    }
+    console.log(`Reconcile complete: ${updates.length} updated, ${inserts.length} inserted, ${staleSupplierRows.length} supplier rows marked not-listed.`);
     return;
   }
 

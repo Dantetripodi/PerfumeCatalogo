@@ -5,6 +5,7 @@ import { PerfumeInput } from "../types";
 export const yvesRegulares: PerfumeInput[] = [
   {
     supplierProductId: 1243,
+    supplierAvailability: "available",
     name: "Acqua Di Ydo 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -21,6 +22,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3542,
+    supplierAvailability: "available",
     name: "AD Fem 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -36,7 +38,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 3544,
+    supplierAvailability: "out-of-stock",
+    name: "AD Le Secret 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "femenino",
+    category: "floral amaderado",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/ad-le-secret-100ml-3544.webp",
+    description: "Elegante sin esfuerzo. Floral y limpio, con una base que dura todo el día sin volverse pesado. Inspirado en Ange ou Démon Le Secret — Givenchy. Familia olfativa: Floral amaderada. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Té","Arándano","Limón de Amalfi"],
+      middle: ["Peonía","Jazmín","Nenúfar"],
+      base: ["Notas amaderadas","Pachulí"],
+    },
+  },
+  {
     supplierProductId: 3543,
+    supplierAvailability: "available",
     name: "AD Le Secret Elixir 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -53,6 +73,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1271,
+    supplierAvailability: "available",
     name: "Adan Le Parfum 130ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -69,6 +90,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1276,
+    supplierAvailability: "available",
     name: "Adventure 120ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -85,6 +107,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4106,
+    supplierAvailability: "available",
     name: "After Shave B 75ml",
     brand: "Importados",
     price: 20000,
@@ -100,7 +123,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1210,
+    supplierAvailability: "out-of-stock",
+    name: "Athenea 100ml",
+    brand: "Yves Dorgeval",
+    price: 50000,
+    gender: "femenino",
+    category: "floral",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/athenea-100ml-1210.webp",
+    description: "Olímpica en todo sentido. Floral poderoso, femenino, de los que marcan presencia sin esfuerzo. Inspirado en Olympéa — Paco Rabanne. Familia olfativa: Floral acuática. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Jazmín de agua","Mandarina verde","Flor de jengibre"],
+      middle: ["Vainilla","Sal"],
+      base: ["Madera de cachemira","Ámbar gris","Sándalo"],
+    },
+  },
+  {
     supplierProductId: 1211,
+    supplierAvailability: "available",
     name: "Athenea Blossom 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -117,6 +158,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3085,
+    supplierAvailability: "available",
     name: "Bad Girl 90ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -133,6 +175,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1224,
+    supplierAvailability: "out-of-stock",
     name: "Bad Girl Legere 90ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -149,6 +192,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3097,
+    supplierAvailability: "available",
     name: "Baiser Damour 90ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -165,6 +209,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3088,
+    supplierAvailability: "available",
     name: "Bella 75ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -180,7 +225,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 3092,
+    supplierAvailability: "out-of-stock",
+    name: "Bella Leclat 100ml",
+    brand: "Yves Dorgeval",
+    price: 50000,
+    gender: "femenino",
+    category: "ámbar floral",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/bella-leclat-100ml-3092.webp",
+    description: "El glamour de Bella L'éclat sin la lista de espera. Ámbar floral con esa firma que combina frescura cítrica y elegancia envolvente. Inspirado en Bella L'éclat. Familia olfativa: Amber Floral. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Bergamota","Mandarina","Fresia"],
+      middle: ["Azahar","Flores blancas","Iris","Jazmín sambac"],
+      base: ["Vainilla","Sándalo","Pachulí"],
+    },
+  },
+  {
     supplierProductId: 3096,
+    supplierAvailability: "available",
     name: "Bella Legere 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -197,6 +260,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1202,
+    supplierAvailability: "available",
     name: "Bella Rose 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -213,6 +277,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1201,
+    supplierAvailability: "available",
     name: "Bella Soleil Diamond 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -229,6 +294,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1232,
+    supplierAvailability: "available",
     name: "Black Label 80ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -245,6 +311,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1247,
+    supplierAvailability: "available",
     name: "Black YD Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -261,6 +328,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1257,
+    supplierAvailability: "available",
     name: "Black YD Aphrodisiaque 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -277,6 +345,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1258,
+    supplierAvailability: "available",
     name: "Black YD L'elixir Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -293,6 +362,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3084,
+    supplierAvailability: "available",
     name: "Born In Roma Intense 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -309,6 +379,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1245,
+    supplierAvailability: "available",
     name: "Celsius 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -325,6 +396,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1231,
+    supplierAvailability: "available",
     name: "Charm In Black Vintage 110ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -341,6 +413,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1229,
+    supplierAvailability: "available",
     name: "Charm In Pink Vintage 110ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -357,6 +430,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1230,
+    supplierAvailability: "available",
     name: "Charm In White Vintage 110ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -373,6 +447,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3974,
+    supplierAvailability: "available",
     name: "Combo Necesare + Shakira Amarillo Edp Travel Size Edp 10ml",
     brand: "Importados",
     price: 45000,
@@ -388,7 +463,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1293,
+    supplierAvailability: "out-of-stock",
+    name: "Costa Azul 100ml",
+    brand: "Yves Dorgeval",
+    price: 50000,
+    gender: "unisex",
+    category: "acuático",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/costa-azul-100ml-1293.webp",
+    description: "La costa en frasco. Mediterráneo, salino, para los que quieren oler como si vivieran frente al mar. Inspirado en Costa Azzurra — Tom Ford. Familia olfativa: Acuático marino. Temporada ideal: Primavera — Verano.",
+    notes: {
+      top: ["Trozos de madera a la deriva","Algas marinas","Madera de oud","Semillas de apio","Almizcle ambreta","Cardamomo"],
+      middle: ["Limón","Lavanda","Enebro","Mandarina amarilla","Abrótano","Mirto"],
+      base: ["Vetiver","Roble","Incienso de olíbano","Resina almáciga del lentisco","Incienso","Vainilla"],
+    },
+  },
+  {
     supplierProductId: 1187,
+    supplierAvailability: "available",
     name: "D'orgeval Code Fem 80ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -404,7 +497,42 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1239,
+    supplierAvailability: "out-of-stock",
+    name: "Dorgeval Code Men 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "masculino",
+    category: "oriental amaderado",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/dorgeval-code-men-100ml-1239.webp",
+    description: "Sofisticado, seductor, el código de los que saben vestirse bien y oler mejor. Inspirado en Armani Code Men — Giorgio Armani. Familia olfativa: Oriental amaderado. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Limón (lima ácida)","Bergamota"],
+      middle: ["Anís estrellado","Flor del olivo","Madera de gaiac"],
+      base: ["Cuero","Haba tonka","Tabaco"],
+    },
+  },
+  {
+    supplierProductId: 1169,
+    supplierAvailability: "out-of-stock",
+    name: "Dorgeval Light Blue 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "femenino",
+    category: "floral",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/dorgeval-light-blue-100ml-1169.webp",
+    description: "El verano hecho perfume. Cítrico, marino, de esos que te transportan a la costa de un solo spray. Inspirado en Light Blue — Dolce & Gabbana. Familia olfativa: Floral cítrica acuática. Temporada ideal: Primavera — Verano.",
+    notes: {
+      top: ["Manzana siciliana","Cedro blanco","Bellflower"],
+      middle: ["Jazmín","Bambú","Rosa blanca"],
+      base: ["Cedro","Almizcle","Ámbar"],
+    },
+  },
+  {
     supplierProductId: 1213,
+    supplierAvailability: "available",
     name: "Eva 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -421,6 +549,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4230,
+    supplierAvailability: "available",
     name: "Eve In Love 70ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -437,6 +566,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1217,
+    supplierAvailability: "available",
     name: "Eve Parfum 70ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -453,6 +583,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1261,
+    supplierAvailability: "available",
     name: "Fcking Fashion 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -469,6 +600,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1283,
+    supplierAvailability: "available",
     name: "G. Millionaire Gold Men 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -485,6 +617,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1267,
+    supplierAvailability: "available",
     name: "G. Millionaire Luckiest 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -501,6 +634,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1266,
+    supplierAvailability: "available",
     name: "G. Millionaire Prive 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -517,6 +651,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1265,
+    supplierAvailability: "available",
     name: "G. Millonaire Money Intense 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -532,7 +667,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1244,
+    supplierAvailability: "out-of-stock",
+    name: "GH Classic - Men 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "masculino",
+    category: "aromático amaderado",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/gh-classic-men-100ml-1244.webp",
+    description: "EL GH para él. Fresco, elegante, de los que suenan bien cuando los nombrás. Inspirado en Carolina Herrera Men — Carolina Herrera. Familia olfativa: Aromático amaderado. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Hierba","Bergamota","Pomelo"],
+      middle: ["Notas amaderadas","Nuez moscada","Violeta","Azafrán","Jazmín"],
+      base: ["Azúcar","Cuero","Vainilla","Gamuza","Ámbar","Madera de cachemira","Sándalo","Musgo de roble","Vetiver"],
+    },
+  },
+  {
     supplierProductId: 3539,
+    supplierAvailability: "available",
     name: "GH Fem 50ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -549,6 +702,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1159,
+    supplierAvailability: "available",
     name: "GH L'eau 50ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -565,6 +719,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1251,
+    supplierAvailability: "available",
     name: "GH Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -581,6 +736,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1252,
+    supplierAvailability: "available",
     name: "GH Prive 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -597,6 +753,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1197,
+    supplierAvailability: "available",
     name: "GH Sublime 80ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -613,6 +770,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1212,
+    supplierAvailability: "available",
     name: "Goddess Athenea 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -629,6 +787,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1226,
+    supplierAvailability: "available",
     name: "Golden Sweet Girl 90ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -645,6 +804,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1286,
+    supplierAvailability: "available",
     name: "Good Boy 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -661,6 +821,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1284,
+    supplierAvailability: "available",
     name: "Good Boy Cobalt 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -677,6 +838,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1285,
+    supplierAvailability: "available",
     name: "Good Boy Parfum 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -693,6 +855,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1277,
+    supplierAvailability: "available",
     name: "Grand Victorious 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -709,6 +872,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1294,
+    supplierAvailability: "available",
     name: "Cologne Green 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -725,6 +889,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1236,
+    supplierAvailability: "available",
     name: "Horse 90ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -741,6 +906,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1233,
+    supplierAvailability: "available",
     name: "Horse Black 75ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -757,6 +923,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1238,
+    supplierAvailability: "available",
     name: "Horse Blue 90ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -773,6 +940,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1237,
+    supplierAvailability: "available",
     name: "Horse Red 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -789,6 +957,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1234,
+    supplierAvailability: "available",
     name: "Horse Red Intense 75ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -805,6 +974,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4126,
+    supplierAvailability: "available",
     name: "Mini Talla Hvangary Omnia",
     brand: "Importados",
     price: 45000,
@@ -821,6 +991,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1172,
+    supplierAvailability: "available",
     name: "Hvngary 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -837,6 +1008,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1240,
+    supplierAvailability: "out-of-stock",
     name: "Hydo 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -852,7 +1024,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1246,
+    supplierAvailability: "out-of-stock",
+    name: "Hydo Just Different 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "masculino",
+    category: "aromático especiado",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/hydo-just-different-100ml-1246.webp",
+    description: "Diferente. Siempre diferente. el que rompe el molde con una propuesta que no espera permiso. Inspirado en Hugo Just Different — Hugo Boss. Familia olfativa: Aromático especiado. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Menta","Manzana Granny Smith"],
+      middle: ["Albahaca","Fresia","Cilantro"],
+      base: ["Achemira","Pachulí","Ládano","Incienso de olíbano"],
+    },
+  },
+  {
     supplierProductId: 1331,
+    supplierAvailability: "available",
     name: "Jacques Ryon Eros 50ml",
     brand: "Yves Dorgeval",
     price: 25000,
@@ -869,6 +1059,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1242,
+    supplierAvailability: "available",
     name: "Jenko - Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -885,6 +1076,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3980,
+    supplierAvailability: "available",
     name: "Jenko Homme Intense 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -901,6 +1093,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1167,
+    supplierAvailability: "available",
     name: "Lovely Game 75ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -917,6 +1110,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1181,
+    supplierAvailability: "available",
     name: "Lintervieux 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -933,6 +1127,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1182,
+    supplierAvailability: "available",
     name: "Lintervieux Parfum Rouge 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -949,6 +1144,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4206,
+    supplierAvailability: "available",
     name: "Lancaster Blue 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -965,6 +1161,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4207,
+    supplierAvailability: "available",
     name: "Lancaster Gold 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -981,6 +1178,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4232,
+    supplierAvailability: "available",
     name: "Latte Supreme 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -997,6 +1195,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1168,
+    supplierAvailability: "available",
     name: "Lovely Game Elixir 75ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1013,6 +1212,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1157,
+    supplierAvailability: "available",
     name: "Lovely Jenko 70ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1029,6 +1229,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1191,
+    supplierAvailability: "available",
     name: "Lumiere 110ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1045,6 +1246,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1195,
+    supplierAvailability: "available",
     name: "Lumiere Black 65ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1061,6 +1263,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3086,
+    supplierAvailability: "available",
     name: "Luomo Dark 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1077,6 +1280,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3087,
+    supplierAvailability: "available",
     name: "Luomo Elixir 120ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1093,6 +1297,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3099,
+    supplierAvailability: "available",
     name: "Miss Millionaire Gold Fem 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1109,6 +1314,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1183,
+    supplierAvailability: "available",
     name: "Miss Millionaire 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1125,6 +1331,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1164,
+    supplierAvailability: "out-of-stock",
     name: "Miss Millionaire Eau My Gold 85ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1141,6 +1348,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1185,
+    supplierAvailability: "available",
     name: "Miss Millionaire Fabulous 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1157,6 +1365,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1184,
+    supplierAvailability: "available",
     name: "Miss Millionaire Prive 90ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1172,7 +1381,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1193,
+    supplierAvailability: "out-of-stock",
+    name: "Miu Miu 60ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "femenino",
+    category: "oriental floral",
+    size: "60ml",
+    image: "/imagenes/redyves/regular/miu-miu-60ml-1193.webp",
+    description: "Femenino con actitud. Floral rosado pero con carácter — no es para las que pasan desapercibidas. Inspirado en Ricci Ricci — Nina Ricci. Familia olfativa: Floral oriental. Temporada ideal: Otoño — Primavera.",
+    notes: {
+      top: ["Ruibarbo","Bergamota","Pera"],
+      middle: ["Tuberosa","Gardenia","Iris"],
+      base: ["Pachulí","Almizcle","Madera"],
+    },
+  },
+  {
     supplierProductId: 1204,
+    supplierAvailability: "out-of-stock",
     name: "My Lady Way 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1189,6 +1416,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1205,
+    supplierAvailability: "available",
     name: "My Lady Way Floral 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1205,6 +1433,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1206,
+    supplierAvailability: "available",
     name: "My Lady Way Intense 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1221,6 +1450,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1173,
+    supplierAvailability: "available",
     name: "Nadine 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1237,6 +1467,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1177,
+    supplierAvailability: "available",
     name: "Nadine Elixir 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1253,6 +1484,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1178,
+    supplierAvailability: "available",
     name: "Nadine L'eau 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1269,6 +1501,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1292,
+    supplierAvailability: "available",
     name: "Neroli Portobello 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1285,6 +1518,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1199,
+    supplierAvailability: "available",
     name: "Nights Treasure 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1301,6 +1535,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1273,
+    supplierAvailability: "available",
     name: "Optimus 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1317,6 +1552,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1275,
+    supplierAvailability: "available",
     name: "Optimus Black Parfum 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1333,6 +1569,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1274,
+    supplierAvailability: "available",
     name: "Optimus Legion 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1349,6 +1586,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1295,
+    supplierAvailability: "available",
     name: "Cologne Orange 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1365,6 +1603,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1235,
+    supplierAvailability: "available",
     name: "Orchidee Noir 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1381,6 +1620,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1158,
+    supplierAvailability: "available",
     name: "Orixa Fem 50ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1397,6 +1637,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1241,
+    supplierAvailability: "available",
     name: "Orixa Pour Homme 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1413,6 +1654,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1262,
+    supplierAvailability: "available",
     name: "Oud Good 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1429,6 +1671,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1259,
+    supplierAvailability: "available",
     name: "Parismania Absolu 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1445,6 +1688,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1209,
+    supplierAvailability: "available",
     name: "Parismania Fatale 85ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1461,6 +1705,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1208,
+    supplierAvailability: "available",
     name: "Parismania Golden 85ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1477,6 +1722,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1207,
+    supplierAvailability: "available",
     name: "Parismania Le Femme 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1493,6 +1739,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1260,
+    supplierAvailability: "available",
     name: "Parismania Pour Homme 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1509,6 +1756,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3101,
+    supplierAvailability: "available",
     name: "Petit Femme 55ml",
     brand: "Yves Dorgeval",
     price: 30000,
@@ -1525,6 +1773,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3100,
+    supplierAvailability: "available",
     name: "Petit Homme 50ml",
     brand: "Yves Dorgeval",
     price: 30000,
@@ -1541,6 +1790,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1287,
+    supplierAvailability: "available",
     name: "Pipe Dream Marron 35ml",
     brand: "Yves Dorgeval",
     price: 35000,
@@ -1557,6 +1807,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1288,
+    supplierAvailability: "available",
     name: "Pipe Dream Oud 35ml",
     brand: "Yves Dorgeval",
     price: 35000,
@@ -1573,6 +1824,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1166,
+    supplierAvailability: "available",
     name: "Playing 80ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1589,6 +1841,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4233,
+    supplierAvailability: "available",
     name: "Prelude Dor 110ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1605,6 +1858,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4254,
+    supplierAvailability: "available",
     name: "Preventa",
     brand: "Yves Dorgeval",
     price: 15000,
@@ -1621,6 +1875,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3098,
+    supplierAvailability: "available",
     name: "Blooming Butterfly 90ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1637,6 +1892,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1189,
+    supplierAvailability: "available",
     name: "Printemps Bouquet 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1653,6 +1909,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1253,
+    supplierAvailability: "available",
     name: "Pure YD 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1669,6 +1926,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1254,
+    supplierAvailability: "out-of-stock",
     name: "Pure YD Night 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1685,6 +1943,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1214,
+    supplierAvailability: "available",
     name: "Quantium Black 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1700,7 +1959,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1215,
+    supplierAvailability: "out-of-stock",
+    name: "Quantium Black Illicit Green 100ml",
+    brand: "Yves Dorgeval",
+    price: 50000,
+    gender: "femenino",
+    category: "oriental",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/quantium-black-illicit-green-100ml-1215.webp",
+    description: "Black Opium se escapa al bosque. Más fresco, más salvaje, igual de irresistible. Inspirado en Black Opium Illicit Green — Yves Saint Laurent. Familia olfativa: Oriental verde. Temporada ideal: Primavera — Otoño.",
+    notes: {
+      top: ["Violeta","Bergamota","Hojas verdes"],
+      middle: ["Café verde","Jazmín","Gardenia"],
+      base: ["Pachulí","Cedro","Almizcle"],
+    },
+  },
+  {
     supplierProductId: 3975,
+    supplierAvailability: "available",
     name: "Rapsodia Fire Travel Size Edp 10ml",
     brand: "Importados",
     price: 25000,
@@ -1717,6 +1994,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4231,
+    supplierAvailability: "available",
     name: "Santal Royale 110ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1733,6 +2011,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4050,
+    supplierAvailability: "available",
     name: "Set De Viaje Optimus",
     brand: "Importados",
     price: 55000,
@@ -1749,6 +2028,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1256,
+    supplierAvailability: "available",
     name: "Shapiro 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1765,6 +2045,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1161,
+    supplierAvailability: "available",
     name: "Spell's Night 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1781,6 +2062,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1162,
+    supplierAvailability: "available",
     name: "Spell's Night Blue Drop 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1797,6 +2079,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1165,
+    supplierAvailability: "available",
     name: "Sutil 75ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1813,6 +2096,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1225,
+    supplierAvailability: "available",
     name: "Sweet Girl Priveé 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1829,6 +2113,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4229,
+    supplierAvailability: "available",
     name: "The Cherry Love 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1845,6 +2130,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 3976,
+    supplierAvailability: "available",
     name: "The Icon Elixir Banderas Travel Size Edp 10ml",
     brand: "Importados",
     price: 20000,
@@ -1861,6 +2147,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1279,
+    supplierAvailability: "available",
     name: "Victorious 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1877,6 +2164,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1278,
+    supplierAvailability: "available",
     name: "Victorious Aqua 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1893,6 +2181,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1280,
+    supplierAvailability: "available",
     name: "Victorious Intense 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -1909,6 +2198,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1282,
+    supplierAvailability: "available",
     name: "Victorious Onyx 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1925,6 +2215,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1281,
+    supplierAvailability: "available",
     name: "Victorious V 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1941,6 +2232,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1289,
+    supplierAvailability: "available",
     name: "Victorious V Elixir 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -1957,6 +2249,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1248,
+    supplierAvailability: "available",
     name: "Wildest 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1973,6 +2266,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1249,
+    supplierAvailability: "available",
     name: "Wildest Elixir 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -1989,6 +2283,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1250,
+    supplierAvailability: "available",
     name: "Xavier Rouge 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -2005,6 +2300,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1255,
+    supplierAvailability: "available",
     name: "YD Ange Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2021,6 +2317,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1186,
+    supplierAvailability: "available",
     name: "YD Ange Fem 80ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2037,6 +2334,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1196,
+    supplierAvailability: "available",
     name: "YD Black L'elixir Fem 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2053,6 +2351,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1188,
+    supplierAvailability: "available",
     name: "YD Fleur 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2069,6 +2368,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1190,
+    supplierAvailability: "available",
     name: "YD Fleur Elixir 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -2085,6 +2385,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1179,
+    supplierAvailability: "available",
     name: "YD Irresistible 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2101,6 +2402,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1180,
+    supplierAvailability: "available",
     name: "YD Irresistible Sensual 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2116,7 +2418,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1290,
+    supplierAvailability: "out-of-stock",
+    name: "YD One 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "unisex",
+    category: "cítrico",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/yd-one-100ml-1290.webp",
+    description: "Fresco y universal, para todos — el que usás cuando querés oler bien sin que nadie lo discuta. Inspirado en CK One — Calvin Klein. Familia olfativa: Cítrico aromático. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Son limón (lima ácida)","Notas verdes","Bergamota","Mandarina","Piña","Cardamomo","Papaya"],
+      middle: ["Son lirio de los valles","Jazmín","Violeta","Rosa","Nuez moscada","Fresia","Raíz de lirio"],
+      base: ["Acordes verdes","Almizcle","Cedro","Té verde","Sándalo","Musgo de roble","Ámbar"],
+    },
+  },
+  {
     supplierProductId: 1291,
+    supplierAvailability: "available",
     name: "YD One For All 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -2132,7 +2452,25 @@ export const yvesRegulares: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1170,
+    supplierAvailability: "out-of-stock",
+    name: "Yd'licious 100ml",
+    brand: "Yves Dorgeval",
+    price: 45000,
+    gender: "femenino",
+    category: "floral frutal",
+    size: "100ml",
+    image: "/imagenes/redyves/regular/yd-licious-100ml-1170.webp",
+    description: "La manzana verde más reconocible de la perfumería. Fresca, femenina, con ese toque urbano que no pasa de moda. Inspirado en Be Delicious — Donna Karan (DKNY). Familia olfativa: Floral frutal. Temporada ideal: Primavera — Verano.",
+    notes: {
+      top: ["Pepino","Manzana verde","Toronja"],
+      middle: ["Magnolia","Rosa","Lirio"],
+      base: ["Sándalo","Cedro","Almizcle"],
+    },
+  },
+  {
     supplierProductId: 1171,
+    supplierAvailability: "available",
     name: "Yd'licious Fresh Pink 100ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -2149,6 +2487,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1163,
+    supplierAvailability: "available",
     name: "Yd&dg 75ml",
     brand: "Yves Dorgeval",
     price: 45000,
@@ -2165,6 +2504,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1219,
+    supplierAvailability: "available",
     name: "YD12 Fem 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2181,6 +2521,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1263,
+    supplierAvailability: "available",
     name: "YD12 Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2197,6 +2538,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1222,
+    supplierAvailability: "available",
     name: "YD12 Sexy Fem 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2213,6 +2555,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1264,
+    supplierAvailability: "available",
     name: "YD12 Sexy Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2229,6 +2572,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1227,
+    supplierAvailability: "available",
     name: "YD12 Skate Fem",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -2245,6 +2589,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1272,
+    supplierAvailability: "available",
     name: "YD12 Skate Men 85ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -2261,6 +2606,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1220,
+    supplierAvailability: "available",
     name: "YD12 Vip Fem 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2277,6 +2623,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 4253,
+    supplierAvailability: "available",
     name: "YD12 Vip Acrilico 80ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -2293,6 +2640,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1270,
+    supplierAvailability: "available",
     name: "YD12 Vip Black Men 110ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2309,6 +2657,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1268,
+    supplierAvailability: "available",
     name: "YD12 Vip Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2325,6 +2674,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1218,
+    supplierAvailability: "available",
     name: "YD12 Vip Night Club Fem 100ml",
     brand: "Yves Dorgeval",
     price: 55000,
@@ -2341,6 +2691,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1269,
+    supplierAvailability: "out-of-stock",
     name: "YD12 Vip Night Club Men 100ml",
     brand: "Yves Dorgeval",
     price: 50000,
@@ -2357,6 +2708,7 @@ export const yvesRegulares: PerfumeInput[] = [
   },
   {
     supplierProductId: 1221,
+    supplierAvailability: "available",
     name: "YD12 Vip Rose 100ml",
     brand: "Yves Dorgeval",
     price: 50000,

@@ -5,6 +5,7 @@ import { PerfumeInput } from "../types";
 export const yvesJacques: PerfumeInput[] = [
   {
     supplierProductId: 1310,
+    supplierAvailability: "available",
     name: "Jacques Ryon Agreable 5th Avenida",
     brand: "Jacques Ryon",
     price: 18000,
@@ -21,6 +22,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1321,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bad Boy 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -37,6 +39,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1298,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bella 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -53,6 +56,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1329,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bleu Channel 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -69,6 +73,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1327,
+    supplierAvailability: "available",
     name: "Jacques Ryon Blue Jeans 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -85,6 +90,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1323,
+    supplierAvailability: "available",
     name: "Jacques Ryon Blue Water 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -101,6 +107,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1311,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bonheur Madonna Classique 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -117,6 +124,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1313,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bonheur Black XS 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -133,6 +141,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1314,
+    supplierAvailability: "available",
     name: "Jacques Ryon Born In Rome 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -149,6 +158,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1325,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bose Bottled Hugo Boos 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -165,6 +175,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1326,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bulgari Men 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -181,6 +192,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1316,
+    supplierAvailability: "available",
     name: "Jacques Ryon Chn5 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -197,6 +209,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1300,
+    supplierAvailability: "available",
     name: "Jacques Ryon Eve Fame 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -213,6 +226,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1301,
+    supplierAvailability: "available",
     name: "Jacques Ryon Fleur 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -229,6 +243,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1299,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bad Girl 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -245,6 +260,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 3964,
+    supplierAvailability: "available",
     name: "Jacques Ryon Heroes Fem 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -261,6 +277,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1322,
+    supplierAvailability: "available",
     name: "Jacques Ryon Heroes Men 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -277,6 +294,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1317,
+    supplierAvailability: "available",
     name: "Jacques Ryon Invic 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -293,6 +311,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1312,
+    supplierAvailability: "available",
     name: "Jacques Ryon Joyeux Tommy Girl 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -309,6 +328,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1306,
+    supplierAvailability: "available",
     name: "Jacques Ryon My Lady Way 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -325,6 +345,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1307,
+    supplierAvailability: "available",
     name: "Jacques Ryon Linterdt 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -341,6 +362,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1324,
+    supplierAvailability: "available",
     name: "Jacques Ryon Male 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -357,6 +379,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1318,
+    supplierAvailability: "available",
     name: "Jacques Ryon Million Men 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -373,6 +396,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1305,
+    supplierAvailability: "available",
     name: "Jacques Ryon Miss Dior 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -389,6 +413,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1296,
+    supplierAvailability: "available",
     name: "Jacques Ryon Athenea 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -405,6 +430,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1315,
+    supplierAvailability: "available",
     name: "Jacques Ryon Poem 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -420,7 +446,25 @@ export const yvesJacques: PerfumeInput[] = [
     },
   },
   {
+    supplierProductId: 1320,
+    supplierAvailability: "out-of-stock",
+    name: "Jacques Ryon Wildest 50ml",
+    brand: "Jacques Ryon",
+    price: 18000,
+    gender: "masculino",
+    category: "aromático amaderado",
+    size: "50ml",
+    image: "/imagenes/redyves/jacques/jacques-ryon-wildest-50ml-1320.webp",
+    description: "El más pedido del mundo en un formato accesible. Aromático amaderado que no necesita presentación. Inspirado en Sauvage — Christian Dior. Familia olfativa: Aromático amaderado. Temporada ideal: Todo el año.",
+    notes: {
+      top: ["Bergamota de Calabria","Pimienta de Sichuan"],
+      middle: ["Lavanda","Pimienta","Geranio"],
+      base: ["Ámbar gris","Cedro","Vetiver"],
+    },
+  },
+  {
     supplierProductId: 1297,
+    supplierAvailability: "available",
     name: "Jacques Ryon Parismania Fem 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -437,6 +481,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1328,
+    supplierAvailability: "available",
     name: "Jacques Ryon Stronger With You 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -453,6 +498,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1304,
+    supplierAvailability: "available",
     name: "Jacques Ryon Sublime Ralph 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -469,6 +515,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1303,
+    supplierAvailability: "available",
     name: "Jacques Ryon Suprenant Acqua Di Gio Fem 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -485,6 +532,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1309,
+    supplierAvailability: "available",
     name: "Jacques Ryon Bad Girl Supreme 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -501,6 +549,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 3963,
+    supplierAvailability: "available",
     name: "Jacques Ryon Swiss Army Kevin 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -517,6 +566,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1302,
+    supplierAvailability: "available",
     name: "Jacques Ryon Vip Rose 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -533,6 +583,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1319,
+    supplierAvailability: "available",
     name: "Jacques Ryon Wanted 50ml",
     brand: "Jacques Ryon",
     price: 18000,
@@ -549,6 +600,7 @@ export const yvesJacques: PerfumeInput[] = [
   },
   {
     supplierProductId: 1330,
+    supplierAvailability: "available",
     name: "Jacques Ryon Yves Saint 50ml",
     brand: "Jacques Ryon",
     price: 18000,

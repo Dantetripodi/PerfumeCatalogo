@@ -18,6 +18,7 @@ const PerfumeCard: React.FC<PerfumeCardProps> = ({ perfume, onShowDetails, onAdd
   const { isFavorite, toggleFavorite } = useFavorites();
   const badges = getPerfumeBadges(perfume);
   const favorite = isFavorite(perfume.id);
+  const supplierUnavailable = perfume.supplierAvailability === "out-of-stock" || perfume.supplierAvailability === "not-listed";
 
   const variantCount = perfume.variants?.length ?? 0;
 
@@ -27,7 +28,7 @@ const PerfumeCard: React.FC<PerfumeCardProps> = ({ perfume, onShowDetails, onAdd
     // A product sold in ten scents cannot be added from the grid: the card has
     // no way to say which one, and a cart line without it is an order you have
     // to chase down over WhatsApp.
-    if (variantCount > 0) {
+    if (variantCount > 0 || supplierUnavailable) {
       onShowDetails(perfume);
       return;
     }
@@ -103,7 +104,7 @@ const PerfumeCard: React.FC<PerfumeCardProps> = ({ perfume, onShowDetails, onAdd
             className="flex flex-1 items-center justify-center rounded-md bg-[#1A2238] py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#25304F]"
           >
             <Plus size={16} className="mr-1" />
-            {variantCount > 0 ? "Elegir" : "Agregar"}
+            {supplierUnavailable ? "Consultar" : variantCount > 0 ? "Elegir" : "Agregar"}
           </button>
           
           <button
@@ -127,8 +128,11 @@ export default PerfumeCard;
 function getPerfumeBadges(perfume: Perfume) {
   const badges: string[] = [];
 
-  if (typeof perfume.price !== "number") badges.push("Consultar");
-  if (perfume.stock === "by-order") badges.push("Por pedido");
+  if (perfume.supplierAvailability === "not-listed") badges.push("No figura proveedor");
+  else if (perfume.supplierAvailability === "out-of-stock") badges.push("Sin stock proveedor");
+  else if (perfume.supplierAvailability === "available") badges.push("Proveedor disponible");
+  else if (perfume.stock === "by-order") badges.push("Por pedido · consultar stock");
+  if (typeof perfume.price !== "number") badges.push("Precio a consultar");
   if (perfume.collection === "arabe") badges.push("Arabe");
   if (perfume.collection === "arabic") badges.push("Arabic");
   if (perfume.collection === "mini") badges.push("Mini");

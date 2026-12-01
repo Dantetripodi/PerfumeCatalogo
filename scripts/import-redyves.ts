@@ -79,6 +79,7 @@ type Target = "regular" | "probador" | "jacques" | "arabic" | "home" | "skip";
 
 interface Draft {
   supplierProductId: number;
+  supplierAvailability: "available" | "out-of-stock" | "unknown";
   name: string;
   brand: string;
   price: number;
@@ -302,7 +303,7 @@ function toTarget(product: SupplierProduct): Target {
   if (category === "Probador" || /probador/i.test(product.nombre)) return "probador";
   if (/arabic/i.test(brand) || subs.includes("Arabic Collection") || product.etiquetas?.some(tag => /arabic/i.test(tag.nombre))) return "arabic";
   if (/jacques ryon/i.test(brand) || category === "Jacques") return "jacques";
-  if (["Aromas para el Hogar", "Yves Home", "Yves beauty and home"].includes(category)) return "home";
+  if (["Aromas para el Hogar", "Yves Home", "Yves beauty and home", "Cuidado Corporal", "Box"].includes(category)) return "home";
   if (category === "Importados") return subs.some(name => /fran?g|perfume/i.test(name)) ? "regular" : "skip";
   if (category === "Perfumes") return "regular";
   return "skip";
@@ -508,6 +509,7 @@ async function downloadImages(drafts: Draft[]): Promise<Record<string, ManifestE
 function emitDataFile(exportName: string, drafts: Draft[], banner: string): string {
   const entries = drafts.map(draft => `  {
     supplierProductId: ${draft.supplierProductId},
+    supplierAvailability: ${JSON.stringify(draft.supplierAvailability)},
     name: ${JSON.stringify(draft.name)},
     brand: ${JSON.stringify(draft.brand)},
     price: ${draft.price},
@@ -553,17 +555,18 @@ async function main() {
   let withVariants = 0;
   const priceMismatches: string[] = [];
   let skippedOwned = 0;
-  let skippedSoldOut = 0;
+  let supplierOutOfStock = 0;
 
   for (const product of catalog) {
     if (FRAGRANCES_ONLY && !isFragranceProduct(product)) continue;
     const target = toTarget(product);
     if (target === "skip") continue;
 
-    if (product.agotado) {
-      skippedSoldOut += 1;
-      continue;
-    }
+    const variantGroup = variantGroups[String(product.id)];
+    const supplierAvailability = variantGroup?.variants.length
+      ? variantGroup.variants.some(variant => variant.inStock) ? "available" : "out-of-stock"
+      : product.agotado ? "out-of-stock" : "available";
+    if (supplierAvailability === "out-of-stock") supplierOutOfStock += 1;
 
     const parsed = parseDescription(product.descripcion);
     const name = toDisplayName(product.nombre);
@@ -579,6 +582,7 @@ async function main() {
 
     drafts.push({
       supplierProductId: product.id,
+      supplierAvailability,
       name,
       brand: toBrand(product, target),
       price: target === "jacques" ? JACQUES_PRICE : toSalePrice(product.precioFinal),
@@ -592,7 +596,7 @@ async function main() {
       sourceId: product.id,
       sourceImage: product.imagenUrl,
       ...(() => {
-        const group = variantGroups[String(product.id)];
+        const group = variantGroup;
         if (!group || group.variants.length < 2) return {};
 
         // The catalog charges one price per product; if the supplier ever starts
@@ -613,7 +617,7 @@ async function main() {
   const enriched = enrichProbadores(drafts);
 
   const byTarget = (target: Target) => drafts.filter(draft => draft.target === target);
-  console.log(`  skipped: ${skippedOwned} already in the catalog, ${skippedSoldOut} sold out`);
+  console.log(`  skipped: ${skippedOwned} already in the catalog; ${supplierOutOfStock} included as supplier out of stock`);
   console.log(`  ${enriched} probadores inherited notes from their full-size counterpart`);
   console.log(`  ${withVariants} products carry variants`);
   if (priceMismatches.length > 0) {

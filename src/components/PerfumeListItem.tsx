@@ -21,6 +21,7 @@ const PerfumeListItem: React.FC<PerfumeListItemProps> = ({ perfume, onShowDetail
   const lineBadge = getLineBadge(perfume);
   const variantCount = perfume.variants?.length ?? 0;
   const hasVariants = variantCount > 0;
+  const supplierUnavailable = perfume.supplierAvailability === "out-of-stock" || perfume.supplierAvailability === "not-listed";
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -28,7 +29,7 @@ const PerfumeListItem: React.FC<PerfumeListItemProps> = ({ perfume, onShowDetail
     // A product sold in several scents cannot be quick-added from the list: the
     // row has no way to say which one, and a cart line without it is an order you
     // have to chase down over WhatsApp. Send the shopper to the detail to choose.
-    if (hasVariants) {
+    if (hasVariants || supplierUnavailable) {
       onShowDetails(perfume);
       return;
     }
@@ -83,7 +84,19 @@ const PerfumeListItem: React.FC<PerfumeListItemProps> = ({ perfume, onShowDetail
 
         <div className="mt-1 flex items-center gap-2">
           <span className="text-base font-bold text-[#9A7A1F]">{formatPrice(perfume.price)}</span>
-          {isConsultPrice ? (
+          {perfume.supplierAvailability === "not-listed" ? (
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gray-700">
+              No figura proveedor
+            </span>
+          ) : perfume.supplierAvailability === "out-of-stock" ? (
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-800">
+              Sin stock proveedor
+            </span>
+          ) : perfume.supplierAvailability === "available" ? (
+            <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-green-800">
+              Proveedor disponible
+            </span>
+          ) : isConsultPrice ? (
             <span className="rounded-full bg-[#1A2238] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
               Consultar
             </span>
@@ -102,8 +115,8 @@ const PerfumeListItem: React.FC<PerfumeListItemProps> = ({ perfume, onShowDetail
           <button
             onClick={handleAddToCart}
             className="ml-auto flex-shrink-0 rounded-full bg-[#1A2238] p-1.5 text-white transition-colors hover:bg-[#25304F]"
-            aria-label={hasVariants ? `Elegir una opción de ${perfume.name}` : `Agregar ${perfume.name} al carrito`}
-            title={hasVariants ? "Elegir una opción" : "Agregar al carrito"}
+            aria-label={supplierUnavailable ? `Consultar disponibilidad de ${perfume.name}` : hasVariants ? `Elegir una opción de ${perfume.name}` : `Agregar ${perfume.name} al carrito`}
+            title={supplierUnavailable ? "Consultar disponibilidad" : hasVariants ? "Elegir una opción" : "Agregar al carrito"}
           >
             <Plus size={16} />
           </button>

@@ -68,6 +68,7 @@ function perfumeEvidence(perfume: Perfume) {
 export function recommendPerfumes(perfumes: Perfume[], intent: AdvisorIntent, feedback: AdvisorFeedbackScore[] = []): AdvisorMatch[] {
   const contextKey = advisorContextKey(intent);
   return perfumes
+    .filter(perfume => !["out-of-stock", "not-listed"].includes(perfume.supplierAvailability ?? "unknown"))
     .filter(perfume => intent.home
       ? perfume.collection === "home"
       : !["home", "accesorio"].includes(perfume.collection))
@@ -106,6 +107,7 @@ export function recommendPerfumes(perfumes: Perfume[], intent: AdvisorIntent, fe
       const productKey = stableProductKey(perfume.collection, perfume.name, perfume.size);
       const learned = feedback.find(item => item.product_key === productKey && item.context_key === contextKey);
       if (learned) score += Math.max(-2, Math.min(3, learned.fit_count + learned.sold_count * 2 - learned.no_fit_count));
+      if (perfume.supplierAvailability === "available") score += 0.5;
       return { perfume, score, reason: reasons[0] ?? "coincide con género y presupuesto; la ficha tiene pocos datos para justificar más" };
     })
     .filter(match => match.score > 0)

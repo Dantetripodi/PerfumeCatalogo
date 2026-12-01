@@ -5,6 +5,7 @@ import { PerfumeInput } from "../types";
 export const yvesArabic: PerfumeInput[] = [
   {
     supplierProductId: 1347,
+    supplierAvailability: "available",
     name: "Amira 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -21,6 +22,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1348,
+    supplierAvailability: "available",
     name: "Amira Tous 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -37,6 +39,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1336,
+    supplierAvailability: "available",
     name: "Candy 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -53,6 +56,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1338,
+    supplierAvailability: "available",
     name: "Clayton 120ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -69,6 +73,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1334,
+    supplierAvailability: "available",
     name: "Cribagge Rouge 540 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -85,6 +90,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1337,
+    supplierAvailability: "available",
     name: "Dalilah 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -101,6 +107,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1332,
+    supplierAvailability: "available",
     name: "Gold Oud 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -117,6 +124,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1335,
+    supplierAvailability: "available",
     name: "Great Musk 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -133,6 +141,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1333,
+    supplierAvailability: "available",
     name: "Great Oud 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -149,6 +158,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1342,
+    supplierAvailability: "available",
     name: "Haltair 120ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -165,6 +175,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1344,
+    supplierAvailability: "available",
     name: "Kunyak 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -181,6 +192,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1339,
+    supplierAvailability: "available",
     name: "Naxus 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -197,6 +209,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1340,
+    supplierAvailability: "available",
     name: "Pure Herbal 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -213,6 +226,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1345,
+    supplierAvailability: "available",
     name: "Sheik 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -229,6 +243,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1346,
+    supplierAvailability: "available",
     name: "Sheik Bourbon 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -245,6 +260,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1343,
+    supplierAvailability: "available",
     name: "The Night's Beast Intense Man 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -261,6 +277,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 1341,
+    supplierAvailability: "available",
     name: "Turin 21 100ml",
     brand: "Arabic Collection",
     price: 55000,
@@ -277,6 +294,7 @@ export const yvesArabic: PerfumeInput[] = [
   },
   {
     supplierProductId: 3094,
+    supplierAvailability: "available",
     name: "YD Erba Pura Exctracto 120ml",
     brand: "Arabic Collection",
     price: 75000,

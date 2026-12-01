@@ -83,12 +83,15 @@ export interface PerfumeVariant {
 }
 
 export type PerfumeStock = "by-order" | "consult";
+export type PerfumeSupplierAvailability = "available" | "out-of-stock" | "not-listed" | "unknown";
 export type PerfumeIntensity = "suave" | "media" | "intensa";
 
 export interface Perfume {
   id: number;
   /** Stable ID from RED YVES; survives reordered imports and price updates. */
   supplierProductId?: number;
+  /** Availability reported by the supplier; this is not the owner's stock. */
+  supplierAvailability?: PerfumeSupplierAvailability;
   name: string;
   brand: string;
   price: number | "Consultar";
@@ -136,6 +139,7 @@ export type PerfumeInput = Omit<
 export interface PerfumeRow {
   id: number;
   supplier_product_id?: number | null;
+  supplier_availability?: PerfumeSupplierAvailability | null;
   name: string;
   brand: string;
   price: number | null;

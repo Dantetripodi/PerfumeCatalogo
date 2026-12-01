@@ -49,7 +49,7 @@
   },
   "1169": {
     "sourceUrl": "/productos-mayorista/reproc-29-1782424151385.webp",
-    "localPath": "/imagenes/redyves/regular/d-orgeval-light-blue-100ml-1169.webp"
+    "localPath": "/imagenes/redyves/regular/dorgeval-light-blue-100ml-1169.webp"
   },
   "1170": {
     "sourceUrl": "/productos-mayorista/reproc-30-1782424151560.webp",
@@ -293,7 +293,7 @@
   },
   "1239": {
     "sourceUrl": "/productos-mayorista/reproc-81-1782424160751.webp",
-    "localPath": "/imagenes/redyves/regular/d-orgeval-code-men-100ml-1239.webp"
+    "localPath": "/imagenes/redyves/regular/dorgeval-code-men-100ml-1239.webp"
   },
   "1240": {
     "sourceUrl": "/productos/reproc-1422-1782424376971.webp",
@@ -310,6 +310,10 @@
   "1243": {
     "sourceUrl": "/productos/reproc-1374-1782424364919.webp",
     "localPath": "/imagenes/redyves/regular/acqua-di-ydo-100ml-1243.webp"
+  },
+  "1244": {
+    "sourceUrl": "/productos-mayorista/reproc-85-1782424161268.webp",
+    "localPath": "/imagenes/redyves/regular/gh-classic-men-100ml-1244.webp"
   },
   "1245": {
     "sourceUrl": "/productos/producto-1245-1783395708803.webp",
@@ -609,7 +613,7 @@
   },
   "1320": {
     "sourceUrl": "/productos-mayorista/reproc-143-1782424172346.webp",
-    "localPath": "/imagenes/redyves/jacques/jacques-ryon-saulvag-50ml-1320.webp"
+    "localPath": "/imagenes/redyves/jacques/jacques-ryon-wildest-50ml-1320.webp"
   },
   "1321": {
     "sourceUrl": "/productos-mayorista/reproc-144-1782424172515.webp",
@@ -1039,6 +1043,10 @@
     "sourceUrl": "/productos/producto-3125-1783352408426.webp",
     "localPath": "/imagenes/redyves/regular/brisas-colonia-home-spray-3125.webp"
   },
+  "3131": {
+    "sourceUrl": "/productos/producto-3125-1783352408426.webp",
+    "localPath": "/imagenes/redyves/home/home-spray-brisas-colonia-3131.webp"
+  },
   "3138": {
     "sourceUrl": "/productos/producto-3138-1783105410475.webp",
     "localPath": "/imagenes/redyves/home/cuba-home-spray-400ml-3138.webp"
@@ -1046,6 +1054,10 @@
   "3139": {
     "sourceUrl": "/productos/producto-3138-1783105410475.webp",
     "localPath": "/imagenes/redyves/home/cuba-home-spray-400ml-3139.webp"
+  },
+  "3155": {
+    "sourceUrl": "/productos/producto-3154-1783103861159.webp",
+    "localPath": "/imagenes/redyves/home/jabones-ovalados-3155.webp"
   },
   "3157": {
     "sourceUrl": "/productos/producto-3154-1783103861159.webp",
@@ -1055,9 +1067,13 @@
     "sourceUrl": "/productos/producto-3159-1783105511607.webp",
     "localPath": "/imagenes/redyves/home/jabones-funcionales-3161.webp"
   },
+  "3162": {
+    "sourceUrl": "/productos/producto-3162-1783104089141.webp",
+    "localPath": "/imagenes/redyves/home/jabones-exfoliantes-3162.webp"
+  },
   "3229": {
     "sourceUrl": "/productos/producto-3229-1783210215237.webp",
-    "localPath": "/imagenes/redyves/regular/box-isabella-3229.webp"
+    "localPath": "/imagenes/redyves/home/box-isabella-3229.webp"
   },
   "3232": {
     "sourceUrl": "/productos/producto-3232-1783210378752.webp",
@@ -1110,6 +1126,10 @@
   "3255": {
     "sourceUrl": "/productos/producto-3255-1783214677146.webp",
     "localPath": "/imagenes/redyves/probador/probador-gh-classic-10ml-3255.webp"
+  },
+  "3256": {
+    "sourceUrl": "/productos/producto-3256-1783214737396.webp",
+    "localPath": "/imagenes/redyves/probador/probador-acqua-di-ydo-10ml-3256.webp"
   },
   "3257": {
     "sourceUrl": "/productos/producto-3257-1783214783393.webp",
@@ -1271,6 +1291,10 @@
     "sourceUrl": "/productos/producto-3299-1783722103968.webp",
     "localPath": "/imagenes/redyves/probador/probador-my-lady-way-10ml-3299.webp"
   },
+  "3300": {
+    "sourceUrl": "/productos/producto-3300-1783722738780.webp",
+    "localPath": "/imagenes/redyves/probador/probador-my-lady-way-floral-10ml-3300.webp"
+  },
   "3301": {
     "sourceUrl": "/productos/producto-3301-1783722756254.webp",
     "localPath": "/imagenes/redyves/probador/probador-my-lady-way-intense-10ml-3301.webp"
@@ -1282,6 +1306,10 @@
   "3303": {
     "sourceUrl": "/productos/producto-3303-1783722917315.webp",
     "localPath": "/imagenes/redyves/probador/probador-parismania-fem-10ml-3303.webp"
+  },
+  "3305": {
+    "sourceUrl": "/productos/producto-3305-1783722944401.webp",
+    "localPath": "/imagenes/redyves/probador/probador-parismania-golden-10ml-3305.webp"
   },
   "3307": {
     "sourceUrl": "/productos/producto-3307-1783722984686.webp",
@@ -1411,6 +1439,10 @@
     "sourceUrl": "/productos/producto-3360-1783364596357.webp",
     "localPath": "/imagenes/redyves/probador/probador-yd12-skate-fem-10ml-3360.webp"
   },
+  "3361": {
+    "sourceUrl": "/productos/producto-3361-1783366013297.webp",
+    "localPath": "/imagenes/redyves/probador/probador-charm-in-pink-10ml-3361.webp"
+  },
   "3362": {
     "sourceUrl": "/productos/producto-3362-1783365857436.webp",
     "localPath": "/imagenes/redyves/probador/probador-charm-in-white-10ml-3362.webp"
@@ -1423,6 +1455,10 @@
     "sourceUrl": "/productos/producto-3364-1783366798683.webp",
     "localPath": "/imagenes/redyves/probador/probador-cologne-green-10ml-3364.webp"
   },
+  "3366": {
+    "sourceUrl": "/productos/producto-3366-1783531433775.webp",
+    "localPath": "/imagenes/redyves/probador/probador-gold-oud-10ml-3366.webp"
+  },
   "3367": {
     "sourceUrl": "/productos/producto-3367-1783531742958.webp",
     "localPath": "/imagenes/redyves/probador/probador-great-musk-10ml-3367.webp"
@@ -1430,6 +1466,10 @@
   "3369": {
     "sourceUrl": "/productos/producto-3369-1783723615914.webp",
     "localPath": "/imagenes/redyves/probador/probador-great-oud-10ml-3369.webp"
+  },
+  "3370": {
+    "sourceUrl": "/productos/producto-3370-1783723644204.webp",
+    "localPath": "/imagenes/redyves/probador/probador-candy-10ml-3370.webp"
   },
   "3371": {
     "sourceUrl": "/productos/producto-3371-1783531895758.webp",
@@ -1531,6 +1571,10 @@
     "sourceUrl": "/productos/producto-3398-1786408129493.webp",
     "localPath": "/imagenes/redyves/probador/probador-spells-night-10ml-3398.webp"
   },
+  "3399": {
+    "sourceUrl": "/productos/producto-3399-1783724130416.webp",
+    "localPath": "/imagenes/redyves/probador/probador-spell-s-night-blue-drop-10ml-3399.webp"
+  },
   "3400": {
     "sourceUrl": "/productos/producto-3400-1783724175346.webp",
     "localPath": "/imagenes/redyves/probador/probador-yd-dg-10ml-3400.webp"
@@ -1538,6 +1582,10 @@
   "3401": {
     "sourceUrl": "/productos/producto-3401-1783724205954.webp",
     "localPath": "/imagenes/redyves/probador/probador-m-m-eau-my-gold-10ml-3401.webp"
+  },
+  "3402": {
+    "sourceUrl": "/productos/producto-3402-1783724233860.webp",
+    "localPath": "/imagenes/redyves/probador/probador-sutil-10ml-3402.webp"
   },
   "3403": {
     "sourceUrl": "/productos/producto-3403-1783724255303.webp",
@@ -1553,7 +1601,7 @@
   },
   "3406": {
     "sourceUrl": "/productos/producto-3406-1783724342530.webp",
-    "localPath": "/imagenes/redyves/probador/probador-d-orgeval-blue-10ml-3406.webp"
+    "localPath": "/imagenes/redyves/probador/probador-dorgeval-light-blue-10ml-3406.webp"
   },
   "3407": {
     "sourceUrl": "/productos/producto-3407-1783724366918.webp",
@@ -1621,7 +1669,7 @@
   },
   "3423": {
     "sourceUrl": "/productos/producto-3423-1783724848146.webp",
-    "localPath": "/imagenes/redyves/probador/probador-miss-millonarie-gold-10ml-3423.webp"
+    "localPath": "/imagenes/redyves/probador/probador-miss-millonarie-gold-fem-10ml-3423.webp"
   },
   "3424": {
     "sourceUrl": "/productos/producto-3424-1783725147742.webp",
@@ -1641,11 +1689,11 @@
   },
   "3451": {
     "sourceUrl": "/productos/producto-3451-1788804686761.webp",
-    "localPath": "/imagenes/redyves/regular/box-deluxe-3451.webp"
+    "localPath": "/imagenes/redyves/home/box-deluxe-3451.webp"
   },
   "3455": {
     "sourceUrl": "/productos/producto-3225-1783210034705.webp",
-    "localPath": "/imagenes/redyves/regular/box-fortaleza-3455.webp"
+    "localPath": "/imagenes/redyves/home/box-fortaleza-3455.webp"
   },
   "3456": {
     "sourceUrl": "/productos/producto-3225-1783210034705.webp",
@@ -1653,11 +1701,11 @@
   },
   "3462": {
     "sourceUrl": "/productos/producto-3226-1783210098366.webp",
-    "localPath": "/imagenes/redyves/regular/box-primavera-3462.webp"
+    "localPath": "/imagenes/redyves/home/box-primavera-3462.webp"
   },
   "3464": {
     "sourceUrl": "/productos/producto-3230-1783210296280.webp",
-    "localPath": "/imagenes/redyves/regular/box-black-collection-3464.webp"
+    "localPath": "/imagenes/redyves/home/box-black-collection-3464.webp"
   },
   "3470": {
     "sourceUrl": "/productos/producto-3227-1783210147029.webp",
@@ -1665,7 +1713,7 @@
   },
   "3471": {
     "sourceUrl": "/productos/producto-3228-1783210189125.webp",
-    "localPath": "/imagenes/redyves/regular/box-difusor-70cc-home-spray-60cc-3471.webp"
+    "localPath": "/imagenes/redyves/home/box-difusor-70cc-home-spray-60cc-3471.webp"
   },
   "3479": {
     "sourceUrl": "/productos/producto-3479-1783526653819.webp",
@@ -1782,6 +1830,10 @@
   "3981": {
     "sourceUrl": "/productos/producto-3981-1786718874046.webp",
     "localPath": "/imagenes/redyves/probador/probador-jenko-homme-intense-10ml-3981.webp"
+  },
+  "4034": {
+    "sourceUrl": "/productos/producto-4034-1787937844199.webp",
+    "localPath": "/imagenes/redyves/home/box-cuba-4034.webp"
   },
   "4039": {
     "sourceUrl": "/productos/producto-4039-1788804819504.webp",
@@ -2382,6 +2434,10 @@
   "4241": {
     "sourceUrl": "/productos/producto-4241-1792511262987.webp",
     "localPath": "/imagenes/redyves/probador/probador-g-millonaire-intense-10ml-4241.webp"
+  },
+  "4248": {
+    "sourceUrl": "/productos/producto-4248-1793194606135.webp",
+    "localPath": "/imagenes/redyves/probador/probador-cologne-orange-10ml-4248.webp"
   },
   "4253": {
     "sourceUrl": "/productos/producto-4253-1793884980144.webp",
