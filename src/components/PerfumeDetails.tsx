@@ -52,9 +52,10 @@ const PerfumeDetails: React.FC<PerfumeDetailsProps> = ({ perfume, onClose, onAdd
   const hasVariants = variants.length > 0;
   const selectedVariant = variants.find(variant => variant.code === variantCode);
   const needsChoice = hasVariants && !selectedVariant;
+  const supplierUnavailable = perfume.supplierAvailability === "out-of-stock" || perfume.supplierAvailability === "not-listed";
 
   const handleAddToCart = () => {
-    if (needsChoice) return;
+    if (needsChoice || supplierUnavailable) return;
     addToCart(perfume, selectedVariant);
     if (onAddToCart) {
       onAddToCart(perfume);
@@ -146,6 +147,21 @@ const PerfumeDetails: React.FC<PerfumeDetailsProps> = ({ perfume, onClose, onAdd
                     Por pedido
                   </span>
                 )}
+                {perfume.supplierAvailability === "available" && (
+                  <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+                    Disponible en proveedor · por pedido
+                  </span>
+                )}
+                {perfume.supplierAvailability === "out-of-stock" && (
+                  <span className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-800">
+                    Sin stock del proveedor
+                  </span>
+                )}
+                {perfume.supplierAvailability === "not-listed" && (
+                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
+                    El proveedor ya no lo lista · consultanos
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center mb-4">
@@ -230,11 +246,11 @@ const PerfumeDetails: React.FC<PerfumeDetailsProps> = ({ perfume, onClose, onAdd
               <div className="space-y-2">
                 <button
                   onClick={handleAddToCart}
-                  disabled={needsChoice}
+                  disabled={needsChoice || supplierUnavailable}
                   className="flex w-full items-center justify-center rounded-md bg-[#1A2238] py-3 font-medium text-white transition-colors duration-200 hover:bg-[#25304F] disabled:cursor-not-allowed disabled:bg-gray-300"
                 >
                   <Plus size={18} className="mr-2" />
-                  {needsChoice ? "Elegí una opción" : "Agregar al carrito"}
+                  {perfume.supplierAvailability === "not-listed" ? "No figura en proveedor" : perfume.supplierAvailability === "out-of-stock" ? "Sin stock del proveedor" : needsChoice ? "Elegí una opción" : "Agregar al carrito"}
                 </button>
                 <button
                   onClick={handleWhatsappInquiry}

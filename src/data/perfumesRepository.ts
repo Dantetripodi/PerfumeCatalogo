@@ -21,6 +21,8 @@ export type RepositoryResult<T = void> = { ok: true; data: T } | { ok: false; er
 
 /** The writable shape of a perfume, mirroring the table columns. */
 export interface PerfumeDraft {
+  supplier_product_id?: number | null;
+  supplier_availability?: Perfume["supplierAvailability"];
   name: string;
   brand: string;
   price: number | null;

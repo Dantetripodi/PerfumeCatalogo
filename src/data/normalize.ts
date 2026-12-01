@@ -22,6 +22,7 @@ export function normalizePerfume(
   return {
     ...item,
     id,
+    supplierAvailability: item.supplierAvailability ?? "unknown",
     name: normalizeText(item.name),
     brand: normalizeBrand(item.brand),
     category,
@@ -43,6 +44,8 @@ export function rowToInput(row: PerfumeRow): {
   isFeatured: boolean;
 } {
   const input: PerfumeInput = {
+    ...(row.supplier_product_id ? { supplierProductId: row.supplier_product_id } : {}),
+    supplierAvailability: row.supplier_availability ?? "unknown",
     name: row.name,
     brand: row.brand,
     price: row.price === null ? "Consultar" : row.price,

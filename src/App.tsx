@@ -15,6 +15,7 @@ import { Grid, List, Sparkles } from "lucide-react";
 import { usePerfumeCatalog } from "./hooks/usePerfumeCatalog";
 import { useAdminAuth } from "./hooks/useAdminAuth";
 import { Perfume } from "./types";
+import PerfumeAdvisor from "./components/PerfumeAdvisor";
 
 // The studio, the carousel generator and the admin panel are internal tools
 // behind a PIN. Loading them lazily keeps roughly 1.500 lines of tooling out of
@@ -424,6 +425,11 @@ function App() {
             message={toastMessage}
             isVisible={showToast}
             onClose={() => setShowToast(false)}
+          />
+          <PerfumeAdvisor
+            perfumes={allPerfumes}
+            isAdmin={session !== null}
+            onShowDetails={openDetails}
           />
           {/* Mounted only while open so the lazy chunk is fetched on demand;
               both panels already render null when closed, so nothing changes. */}

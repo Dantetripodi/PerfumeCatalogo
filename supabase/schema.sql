@@ -5,6 +5,8 @@
 -- 1) Perfumes table (RAW fields; the client still derives id/slug/tags via normalizePerfume)
 create table if not exists public.perfumes (
   id           bigint generated always as identity primary key,
+  supplier_product_id bigint,
+  supplier_availability text not null default 'unknown' check (supplier_availability in ('available', 'out-of-stock', 'not-listed', 'unknown')),
   name         text        not null,
   brand        text        not null,
   price        numeric,                                   -- NULL means "Consultar"
@@ -89,3 +91,43 @@ create policy "admin delete images"
 -- Run this if the table already exists (adds the variant columns):
 alter table public.perfumes add column if not exists variants jsonb;
 alter table public.perfumes add column if not exists variant_label text;
+alter table public.perfumes add column if not exists supplier_product_id bigint;
+alter table public.perfumes add column if not exists supplier_availability text not null default 'unknown';
+alter table public.perfumes drop constraint if exists perfumes_supplier_availability_check;
+alter table public.perfumes add constraint perfumes_supplier_availability_check
+  check (supplier_availability in ('available', 'out-of-stock', 'not-listed', 'unknown'));
+
+-- 5) Owner feedback for the rules-based fragrance advisor.
+create table if not exists public.perfume_advisor_feedback (
+  id bigint generated always as identity primary key,
+  product_key text not null,
+  context_key text not null,
+  signal text not null check (signal in ('fit', 'no_fit', 'sold')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.perfume_advisor_feedback enable row level security;
+drop policy if exists "admin records advisor feedback" on public.perfume_advisor_feedback;
+create policy "admin records advisor feedback"
+  on public.perfume_advisor_feedback for insert
+  to authenticated
+  with check (auth.uid() is not null);
+
+create or replace function public.get_advisor_feedback_scores()
+returns table(product_key text, context_key text, fit_count bigint, no_fit_count bigint, sold_count bigint)
+language sql
+stable
+security definer
+set search_path = ''
+as $advisor$
+  select f.product_key, f.context_key,
+    count(*) filter (where f.signal = 'fit'),
+    count(*) filter (where f.signal = 'no_fit'),
+    count(*) filter (where f.signal = 'sold')
+  from public.perfume_advisor_feedback f
+  where f.created_at >= now() - interval '365 days'
+  group by f.product_key, f.context_key;
+$advisor$;
+
+revoke all on function public.get_advisor_feedback_scores() from public;
+grant execute on function public.get_advisor_feedback_scores() to anon, authenticated;

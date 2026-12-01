@@ -22,6 +22,11 @@ import { perfumesMinis } from "../src/data/minis";
 import { otrosProductos } from "../src/data/otros";
 import { perfumesArabes } from "../src/data/arabes";
 import { perfumesArabic } from "../src/data/arabic";
+import { yvesRegulares } from "../src/data/yvesRegulares";
+import { yvesProbadores } from "../src/data/yvesProbadores";
+import { yvesArabic } from "../src/data/yvesArabic";
+import { yvesJacques } from "../src/data/yvesJacques";
+import { yvesHome } from "../src/data/yvesHome";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://redyveshome.com/api/productos";
@@ -30,6 +35,7 @@ const IMAGE_DIR = join(ROOT, "public", "imagenes", "redyves");
 const MANIFEST = join(ROOT, "scripts", "redyves-manifest.json");
 const VARIANTS_FILE = join(ROOT, "scripts", "redyves-variants.json");
 const SKIP_IMAGES = process.argv.includes("--skip-images");
+const FRAGRANCES_ONLY = process.argv.includes("--fragrances-only");
 
 interface ScrapedVariant {
   code: string;
@@ -50,6 +56,7 @@ function loadVariants(): Record<string, ScrapedVariantGroup> {
 }
 
 type Subcategoria = { id: number; nombre: string };
+type SupplierTag = { id: number; nombre: string; slug: string };
 
 interface SupplierProduct {
   id: number;
@@ -58,17 +65,21 @@ interface SupplierProduct {
   nombreInterno: string | null;
   descripcion: string | null;
   categoriaNombre: string | null;
+  marca: string | null;
   volumen: string | null;
   precioFinal: number;
   imagenUrl: string | null;
   agotado: boolean;
   subcategorias: Subcategoria[];
+  etiquetas?: SupplierTag[];
 }
 
 type Gender = "masculino" | "femenino" | "unisex";
 type Target = "regular" | "probador" | "jacques" | "arabic" | "home" | "skip";
 
 interface Draft {
+  supplierProductId: number;
+  supplierAvailability: "available" | "out-of-stock" | "unknown";
   name: string;
   brand: string;
   price: number;
@@ -286,21 +297,38 @@ function toSalePrice(cost: number): number {
 function toTarget(product: SupplierProduct): Target {
   const category = product.categoriaNombre ?? "";
   const subs = product.subcategorias.map(sub => sub.nombre);
+  const brand = product.marca ?? "";
 
   if (category === "Packaging") return "skip";
   if (category === "Probador" || /probador/i.test(product.nombre)) return "probador";
-  if (subs.includes("Arabic Collection")) return "arabic";
-  if (category === "Yves Home" || category === "Yves beauty and home") return "home";
-  if (category === "Jacques") return "jacques";
-  return "regular";
+  if (/arabic/i.test(brand) || subs.includes("Arabic Collection") || product.etiquetas?.some(tag => /arabic/i.test(tag.nombre))) return "arabic";
+  if (/jacques ryon/i.test(brand) || category === "Jacques") return "jacques";
+  if (["Aromas para el Hogar", "Yves Home", "Yves beauty and home", "Cuidado Corporal", "Box"].includes(category)) return "home";
+  if (category === "Importados") return subs.some(name => /fran?g|perfume/i.test(name)) ? "regular" : "skip";
+  if (category === "Perfumes") return "regular";
+  return "skip";
+}
+
+/** Keeps the incremental fragrance import away from bags, gift boxes, and home products. */
+function isFragranceProduct(product: SupplierProduct): boolean {
+  const category = product.categoriaNombre ?? "";
+  const subcategories = product.subcategorias.map(sub => sub.nombre.toLowerCase());
+
+  return category === "Perfumes"
+    || category === "Jacques"
+    || category === "Probador"
+    || (category === "Importados" && subcategories.some(name => /fran?g|perfume/.test(name)))
+    || subcategories.includes("arabic collection")
+    || /arabic|jacques ryon/i.test(product.marca ?? "");
 }
 
 /** The Jacques Ryon 50ml line is priced as a flat tier, like the minis. */
 const JACQUES_PRICE = 18_000;
 
 function toBrand(product: SupplierProduct, target: Target): string {
-  if (target === "home") return "Yves Home";
+  if (target === "home") return product.marca || "Yves Home";
   if (target === "jacques") return "Jacques Ryon";
+  if (target === "arabic") return "Arabic Collection";
   if (product.categoriaNombre === "Importados") return "Importados";
   return "Yves Dorgeval";
 }
@@ -354,6 +382,7 @@ function enrichProbadores(drafts: Draft[]): number {
     draft.category = parent.category;
     draft.gender = parent.gender;
     draft.notes = parent.notes;
+    if (!draft.sourceImage) draft.image = parent.image;
     draft.description = `Probador de ${draft.name.replace(/^Probador\s+/i, "").replace(/\s*10ml$/i, "")}. ${parent.description}`;
     enriched += 1;
   }
@@ -479,6 +508,8 @@ async function downloadImages(drafts: Draft[]): Promise<Record<string, ManifestE
 
 function emitDataFile(exportName: string, drafts: Draft[], banner: string): string {
   const entries = drafts.map(draft => `  {
+    supplierProductId: ${draft.supplierProductId},
+    supplierAvailability: ${JSON.stringify(draft.supplierAvailability)},
     name: ${JSON.stringify(draft.name)},
     brand: ${JSON.stringify(draft.brand)},
     price: ${draft.price},
@@ -516,19 +547,26 @@ async function main() {
   const drafts: Draft[] = [];
   const variantGroups = loadVariants();
   const owned = existingKeys();
+  if (FRAGRANCES_ONLY) {
+    for (const item of [...yvesRegulares, ...yvesProbadores, ...yvesArabic, ...yvesJacques, ...yvesHome]) {
+      owned.add(dedupeKey(item.name));
+    }
+  }
   let withVariants = 0;
   const priceMismatches: string[] = [];
   let skippedOwned = 0;
-  let skippedSoldOut = 0;
+  let supplierOutOfStock = 0;
 
   for (const product of catalog) {
+    if (FRAGRANCES_ONLY && !isFragranceProduct(product)) continue;
     const target = toTarget(product);
     if (target === "skip") continue;
 
-    if (product.agotado) {
-      skippedSoldOut += 1;
-      continue;
-    }
+    const variantGroup = variantGroups[String(product.id)];
+    const supplierAvailability = variantGroup?.variants.length
+      ? variantGroup.variants.some(variant => variant.inStock) ? "available" : "out-of-stock"
+      : product.agotado ? "out-of-stock" : "available";
+    if (supplierAvailability === "out-of-stock") supplierOutOfStock += 1;
 
     const parsed = parseDescription(product.descripcion);
     const name = toDisplayName(product.nombre);
@@ -543,6 +581,8 @@ async function main() {
     const category = toCategory(parsed.family, fallback);
 
     drafts.push({
+      supplierProductId: product.id,
+      supplierAvailability,
       name,
       brand: toBrand(product, target),
       price: target === "jacques" ? JACQUES_PRICE : toSalePrice(product.precioFinal),
@@ -556,7 +596,7 @@ async function main() {
       sourceId: product.id,
       sourceImage: product.imagenUrl,
       ...(() => {
-        const group = variantGroups[String(product.id)];
+        const group = variantGroup;
         if (!group || group.variants.length < 2) return {};
 
         // The catalog charges one price per product; if the supplier ever starts
@@ -577,7 +617,7 @@ async function main() {
   const enriched = enrichProbadores(drafts);
 
   const byTarget = (target: Target) => drafts.filter(draft => draft.target === target);
-  console.log(`  skipped: ${skippedOwned} already in the catalog, ${skippedSoldOut} sold out`);
+  console.log(`  skipped: ${skippedOwned} already in the catalog; ${supplierOutOfStock} included as supplier out of stock`);
   console.log(`  ${enriched} probadores inherited notes from their full-size counterpart`);
   console.log(`  ${withVariants} products carry variants`);
   if (priceMismatches.length > 0) {
@@ -594,17 +634,18 @@ async function main() {
   mkdirSync(IMAGE_DIR, { recursive: true });
   writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
 
-  const files: Array<[string, string, Draft[], string]> = [
-    ["yvesRegulares.ts", "yvesRegulares", byTarget("regular"), "RED YVES — perfumes Yves D'orgeval e importados"],
-    ["yvesProbadores.ts", "yvesProbadores", byTarget("probador"), "RED YVES — probadores 10ml"],
-    ["yvesJacques.ts", "yvesJacques", byTarget("jacques"), "RED YVES — línea Jacques Ryon 50ml"],
-    ["yvesArabic.ts", "yvesArabic", byTarget("arabic"), "RED YVES — Arabic Collection"],
-    ["yvesHome.ts", "yvesHome", byTarget("home"), "RED YVES — Yves Home (difusores, home spray, velas, jabones)"],
+  const files: Array<[string, string, Draft[], string, PerfumeInput[]]> = [
+    ["yvesRegulares.ts", "yvesRegulares", byTarget("regular"), "RED YVES — perfumes Yves D'orgeval e importados", yvesRegulares],
+    ["yvesProbadores.ts", "yvesProbadores", byTarget("probador"), "RED YVES — probadores 10ml", yvesProbadores],
+    ["yvesJacques.ts", "yvesJacques", byTarget("jacques"), "RED YVES — línea Jacques Ryon 50ml", yvesJacques],
+    ["yvesArabic.ts", "yvesArabic", byTarget("arabic"), "RED YVES — Arabic Collection", yvesArabic],
+    ["yvesHome.ts", "yvesHome", byTarget("home"), "RED YVES — Yves Home (difusores, home spray, velas, jabones)", yvesHome],
   ];
 
-  for (const [fileName, exportName, items, banner] of files) {
-    writeFileSync(join(ROOT, "src", "data", fileName), emitDataFile(exportName, items, banner));
-    console.log(`  wrote src/data/${fileName} (${items.length})`);
+  for (const [fileName, exportName, items, banner, existing] of files) {
+    const output = FRAGRANCES_ONLY ? [...existing, ...items] : items;
+    writeFileSync(join(ROOT, "src", "data", fileName), emitDataFile(exportName, output, banner));
+    console.log(`  wrote src/data/${fileName} (${output.length})`);
   }
 }
 
