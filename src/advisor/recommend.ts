@@ -18,6 +18,17 @@ export interface AdvisorMatch {
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const has = (text: string, terms: string[]) => terms.some(term => text.includes(term));
+const fullSizeFragranceCollections = new Set<Perfume["collection"]>(["regular", "arabe", "arabic", "jacques"]);
+
+function isFullSizeFragrance(perfume: Perfume): boolean {
+  if (!fullSizeFragranceCollections.has(perfume.collection)) return false;
+
+  const presentation = normalize(`${perfume.name} ${perfume.size}`);
+  if (/\b(probador|tester|mini(?:atura)?|travel\s?size|viaje)\b/.test(presentation)) return false;
+
+  const volume = /(\d+(?:[.,]\d+)?)\s?ml\b/.exec(presentation);
+  return !volume || Number(volume[1].replace(",", ".")) >= 30;
+}
 
 export function parseAdvisorMessage(message: string, previous?: AdvisorIntent): AdvisorIntent {
   const text = normalize(message);
@@ -71,7 +82,7 @@ export function recommendPerfumes(perfumes: Perfume[], intent: AdvisorIntent, fe
     .filter(perfume => !["out-of-stock", "not-listed"].includes(perfume.supplierAvailability ?? "unknown"))
     .filter(perfume => intent.home
       ? perfume.collection === "home"
-      : !["home", "accesorio"].includes(perfume.collection))
+      : isFullSizeFragrance(perfume))
     .filter(perfume => !intent.gender || perfume.gender === intent.gender || perfume.gender === "unisex")
     .filter(perfume => !intent.maxPrice || (typeof perfume.price === "number" && perfume.price <= intent.maxPrice))
     .map(perfume => {

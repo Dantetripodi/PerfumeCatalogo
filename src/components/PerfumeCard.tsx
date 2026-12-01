@@ -49,7 +49,7 @@ const PerfumeCard: React.FC<PerfumeCardProps> = ({ perfume, onShowDetails, onAdd
           src={perfume.image}
           alt={perfume.name}
           className="h-full w-full"
-          imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          imgClassName={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${supplierUnavailable ? "grayscale" : ""}`}
           priority={priority}
         />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 to-transparent" />

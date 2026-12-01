@@ -114,7 +114,7 @@ const PerfumeDetails: React.FC<PerfumeDetailsProps> = ({ perfume, onClose, onAdd
                   src={perfume.image}
                   alt={perfume.name}
                   className="aspect-[4/5] w-full"
-                  imgClassName="h-full w-full object-cover"
+                  imgClassName={`h-full w-full object-cover ${supplierUnavailable ? "grayscale" : ""}`}
                 />
               </div>
             </div>

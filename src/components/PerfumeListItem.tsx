@@ -50,7 +50,7 @@ const PerfumeListItem: React.FC<PerfumeListItemProps> = ({ perfume, onShowDetail
           src={perfume.image}
           alt={perfume.name}
           className="h-full w-full"
-          imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          imgClassName={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${supplierUnavailable ? "grayscale" : ""}`}
           priority={priority}
         />
       </div>
