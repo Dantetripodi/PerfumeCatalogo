@@ -145,8 +145,8 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
     intent[key] = value;
     intent.origins[key] = "explicit";
   };
-  if (/\b(masculinos?|hombres?|varones?|caballeros?)\b|\bpara el\s*$/.test(text)) set("gender", "masculino");
-  else if (/\b(femeninos?|mujeres?|damas?)\b|\bpara ella\b/.test(text)) set("gender", "femenino");
+  if (/\b(masculinos?|hombres?|varon|varones|caballeros?)\b|\bpara el\s*$/.test(text)) set("gender", "masculino");
+  else if (/\b(femeninos?|mujer|mujeres|damas?)\b|\bpara ella\b/.test(text)) set("gender", "femenino");
   else if (/\bunisex\b/.test(text)) set("gender", "unisex");
   const seasons: [RegExp, NonNullable<AdvisorIntent["season"]>][] = [
     [/\b(verano|estival)\b/, "summer"], [/\bprimavera\b/, "spring"],
