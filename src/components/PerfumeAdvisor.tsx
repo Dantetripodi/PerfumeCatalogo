@@ -76,6 +76,13 @@ export default function PerfumeAdvisor({ perfumes, isAdmin, onShowDetails }: Pro
     setMessages(previous => [...previous, { role: "user", text }, { role: "advisor", intent: next }]);
   };
 
+  const clearChat = () => {
+    setMessages([]);
+    setIntent(undefined);
+    setDraft("");
+    input.current?.focus();
+  };
+
   return <>
     <button ref={trigger} onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#1A2238] px-5 py-3 font-semibold text-white shadow-xl hover:bg-[#25304F]" aria-label="Encontrá tu fragancia">
       <MessageCircle size={19} /> Encontrá tu fragancia
@@ -84,12 +91,15 @@ export default function PerfumeAdvisor({ perfumes, isAdmin, onShowDetails }: Pro
       <section className="flex h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:h-[680px] sm:rounded-2xl" role="dialog" aria-modal="true" aria-label="Asesor de fragancias" onClick={event => event.stopPropagation()}>
         <header className="flex items-center justify-between bg-[#1A2238] px-5 py-4 text-white">
           <div className="flex items-center gap-3"><Sparkles className="text-[#D4AF37]"/><div><h2 className="font-semibold">Asesor de fragancias</h2><p className="text-xs text-white/70">Contame qué estás buscando</p></div></div>
-          <button onClick={() => setOpen(false)} aria-label="Cerrar asesor" className="rounded-full p-2 hover:bg-white/10"><X size={20}/></button>
+          <div className="flex items-center gap-2">
+            {messages.length > 0 && <button type="button" onClick={clearChat} className="rounded-full border border-white/30 px-3 py-2 text-xs font-semibold hover:bg-white/10">Limpiar chat</button>}
+            <button onClick={() => setOpen(false)} aria-label="Cerrar asesor" className="rounded-full p-2 hover:bg-white/10"><X size={20}/></button>
+          </div>
         </header>
         <div className="flex-1 space-y-4 overflow-y-auto bg-[#FBF8F1] p-4">
           {messages.length === 0 && <div className="space-y-3">
             <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-white p-4 text-sm text-[#1A2238] shadow-sm">¡Hola! Busco perfumes grandes y Jacques Ryon según tus gustos, ocasión y presupuesto.</div>
-            <div className="flex flex-wrap gap-2">{["40 verano", "55 verano", "Algo suave para la oficina"].map(example =>
+            <div className="flex flex-wrap gap-2">{["$40.000 verano", "$55.000 verano", "Algo suave para la oficina"].map(example =>
               <button key={example} onClick={() => { setDraft(example); input.current?.focus(); }} className="rounded-full border border-[#D8CAB0] bg-white px-3 py-2 text-xs text-[#1A2238] hover:border-[#D4AF37]">{example}</button>)}</div>
           </div>}
           {messages.map((message, index) => message.role === "user"

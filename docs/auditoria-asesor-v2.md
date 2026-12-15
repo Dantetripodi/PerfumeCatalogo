@@ -22,6 +22,16 @@ El clima explícito prevalece sobre la estación. Los momentos del día se combi
 
 Las búsquedas por nombre se resuelven antes de interpretar preferencias. Los precios exactos, topes inclusivos, límites estrictos y rangos se aplican en pesos. El ranking desempata por cobertura e ID y favorece nombres distintos entre candidatos de puntuación semejante. Las tarjetas se actualizan desde el catálogo recibido y abren la ficha existente, desde donde se puede usar el carrito. El feedback administrativo conserva su flujo explícito y no modifica el ranking.
 
+## Corrección de consultas consecutivas
+
+Una consulta independiente de estación, clima u ocasión inicia una búsqueda nueva. Por ejemplo, después de «40 verano», «verano» vuelve a buscar sin precio. Las frases que empiezan con «y», «pero» o «no, mejor» conservan los demás filtros. Al cambiar de estación se elimina el clima anterior, y viceversa.
+
+La afinidad de clima y ocasión considera las notas de cada etapa, incluyendo las que aportan características opuestas. Una temporada específica indicada en la descripción suma prioridad y las temporadas explícitamente incompatibles se excluyen. «Todo el año» y las fichas sin temporada específica se evalúan por sus notas. La etiqueta de temporada generada a partir de la categoría no se usa como evidencia. Son criterios editoriales que pueden requerir ajuste olfativo.
+
+Las pruebas incluyen las secuencias de las capturas, precios exactos, filtros de género y la preferencia por una temporada declarada.
+
+El botón «Limpiar chat» borra la conversación y sus filtros en la sesión actual. Cerrar el asesor conserva la conversación hasta que se limpie. Los ejemplos iniciales muestran precios completos en pesos.
+
 ## Límites
 
 El parser reconoce un vocabulario acotado de español rioplatense. Las frases ambiguas pueden requerir aclaración. Las afinidades son heurísticas y todavía necesitan evaluación con clientes. No se ejecutaron migraciones, escrituras remotas, publicación ni despliegue.
