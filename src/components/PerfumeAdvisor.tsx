@@ -34,7 +34,9 @@ function AdvisorReply({ intent, perfumes, isAdmin, onShowDetails }: Props & { in
         <h3 className="text-sm font-semibold text-[#1A2238]">{match.perfume.name}</h3>
         <p className="text-sm font-bold text-[#9A7A1F]">{formatPrice(match.perfume.price)}</p>
         <p className="text-xs text-gray-600">{match.perfume.supplierAvailability === "available" ? "Proveedor disponible para pedido" : "Disponibilidad del proveedor a consultar"}</p>
-        <p className="mt-1 text-xs leading-4 text-gray-600">{match.reason}</p>
+        <div className="mt-1 space-y-0.5 text-xs leading-4 text-gray-600">
+          {(match.reasons.length ? match.reasons : [match.reason]).map(reason => <p key={reason}>{reason}</p>)}
+        </div>
         <button onClick={() => onShowDetails(match.perfume)} className="mt-2 text-xs font-semibold text-[#1A2238] underline">Ver detalle</button>
         {isAdmin && <div className="mt-2 flex flex-wrap gap-1">
           {([["fit", "Encaja"], ["no_fit", "No encaja"], ["sold", "Se vendió"]] as const).map(([signal, label]) =>

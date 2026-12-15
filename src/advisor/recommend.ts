@@ -285,20 +285,28 @@ export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): Adv
     const timeWeights = intent.time ? rules.time[intent.time] : undefined;
     const climateKey = intent.climate ?? intent.season;
     const climateWeights = climateKey ? rules.climate[climateKey] : undefined;
+    const minimumEvidence = 0.08;
+    const positiveFacets = (weights: Record<string, number>) =>
+      Object.keys(weights).filter(f => weights[f] > 0 && (profile.facets[f] ?? 0) > 0);
     if (occasionWeights || timeWeights) {
-      const value = occasionWeights && timeWeights
-        ? 0.8 * affinity(perfume, occasionWeights) + 0.2 * affinity(perfume, timeWeights)
-        : affinity(perfume, occasionWeights ?? timeWeights!);
-      if (intent.strictContext && value === 0) { discard("ocasión sin evidencia"); continue; }
-      add(rules.weights.occasion, value, "Ocasión", [...Object.keys(occasionWeights ?? {}), ...Object.keys(timeWeights ?? {})]
-        .filter(f => (profile.facets[f] ?? 0) > 0));
+      const occasionValue = occasionWeights ? affinity(perfume, occasionWeights) : undefined;
+      const timeValue = timeWeights ? affinity(perfume, timeWeights) : undefined;
+      if (occasionValue !== undefined && occasionValue < minimumEvidence) { discard("ocasión sin evidencia suficiente"); continue; }
+      if (timeValue !== undefined && timeValue < minimumEvidence) { discard("momento sin evidencia suficiente"); continue; }
+      const value = occasionValue !== undefined && timeValue !== undefined
+        ? 0.8 * occasionValue + 0.2 * timeValue
+        : occasionValue ?? timeValue ?? 0;
+      active += rules.weights.occasion;
+      score += rules.weights.occasion * value;
+      if (occasionWeights) add(0, occasionValue!, "Ocasión", positiveFacets(occasionWeights));
+      if (timeWeights) add(0, timeValue!, "Momento", positiveFacets(timeWeights));
     }
     if (climateWeights) {
       const declaredMatch = !!targetSeason && seasons.includes(targetSeason);
       const value = Math.min(1, affinity(perfume, climateWeights) + (declaredMatch ? 0.4 : 0));
-      if (intent.strictContext && value === 0) { discard("clima sin evidencia"); continue; }
-      add(rules.weights.climate, value, "Clima", Object.keys(climateWeights).filter(f => (climateWeights[f as keyof typeof climateWeights] as number) > 0 && (profile.facets[f] ?? 0) > 0));
-      if (declaredMatch) reasons.unshift("La ficha indica la temporada solicitada.");
+      if (value < minimumEvidence) { discard("clima sin evidencia suficiente"); continue; }
+      add(rules.weights.climate, value, "Clima", positiveFacets(climateWeights));
+      if (declaredMatch) reasons.push("La ficha indica la temporada solicitada.");
     }
     if (intent.intensity) active += rules.weights.intensity; // No verified intensity in the catalog contract.
     const requiresAroma = !!(intent.profile.length || intent.occasion || intent.time || climateKey);
