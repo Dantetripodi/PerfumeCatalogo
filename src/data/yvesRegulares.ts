@@ -2723,4 +2723,160 @@ export const yvesRegulares: PerfumeInput[] = [
       base: ["Almizcle rosado","Cedro","Sándalo"],
     },
   },
+  {
+    "supplierProductId": 1216,
+    "supplierAvailability": "available",
+    "name": "Eve 70ml",
+    "brand": "Yves Dorgeval",
+    "price": 50000,
+    "gender": "femenino",
+    "category": "floral frutal",
+    "size": "70ml",
+    "image": "/imagenes/redyves/regular/eve-70ml-1216.webp",
+    "description": "Fragancia floral frutal con mango, jazmín y un fondo suave de ámbar. Inspirada en Fame de Paco Rabanne. Recomendada para todo el año.",
+    "notes": {
+      "top": [
+        "Mango",
+        "Bergamota",
+        "Pomelo"
+      ],
+      "middle": [
+        "Jazmín",
+        "Nardo",
+        "Flor de naranjo"
+      ],
+      "base": [
+        "Almizcle",
+        "Madera",
+        "Ámbar suave"
+      ]
+    }
+  },
+  {
+    "supplierProductId": 4263,
+    "supplierAvailability": "available",
+    "name": "Turin 24 120ml",
+    "brand": "Yves Dorgeval",
+    "price": 55000,
+    "gender": "unisex",
+    "category": "frutal",
+    "size": "120ml",
+    "image": "/imagenes/redyves/regular/turin-24-120ml-4263.webp",
+    "description": "Apertura frutal de mango y cítricos, con flores y un fondo de pachulí. Inspirado en Torino 24 de Xerjoff.",
+    "notes": {
+      "top": [
+        "Mango",
+        "Bergamota",
+        "Mandarina",
+        "Ciruela"
+      ],
+      "middle": [
+        "Flor de azahar del naranjo",
+        "Flor de loto rosa",
+        "Styrax"
+      ],
+      "base": [
+        "Almizcle blanco",
+        "Musgo",
+        "Pachulí"
+      ]
+    }
+  },
+  {
+    "supplierProductId": 4264,
+    "supplierAvailability": "available",
+    "name": "Summer Bomb 100ml",
+    "brand": "Yves Dorgeval",
+    "price": 55000,
+    "gender": "unisex",
+    "category": "frutal",
+    "size": "100ml",
+    "image": "/imagenes/redyves/regular/summer-bomb-100ml-4264.webp",
+    "description": "Fragancia tropical de mango, piña y coco. Por sus notas frescas y tropicales, se recomienda para primavera y verano.",
+    "notes": {
+      "top": [
+        "Mango",
+        "Piña",
+        "Coco",
+        "Bergamota",
+        "Ron blanco"
+      ],
+      "middle": [
+        "Leche de coco",
+        "Flores blancas",
+        "Notas marinas"
+      ],
+      "base": [
+        "Almizcle",
+        "Sándalo",
+        "Ámbar",
+        "Vetiver"
+      ]
+    }
+  },
+  {
+    "supplierProductId": 4267,
+    "supplierAvailability": "available",
+    "name": "Livre 100ml",
+    "brand": "Yves Dorgeval",
+    "price": 50000,
+    "gender": "femenino",
+    "category": "aromático amaderado",
+    "size": "100ml",
+    "image": "/imagenes/redyves/regular/livre-100ml-4267.webp",
+    "description": "Combina lavanda y mandarina con azahar, jazmín y vainilla de Madagascar.",
+    "notes": {
+      "top": [
+        "Lavanda",
+        "Mandarina",
+        "Grosellas negras",
+        "Petit grain"
+      ],
+      "middle": [
+        "Flor de azahar del naranjo",
+        "Jazmín",
+        "Lavanda"
+      ],
+      "base": [
+        "Vainilla de Madagascar",
+        "Almizcle",
+        "Cedro",
+        "Ámbar gris"
+      ]
+    }
+  },
+  {
+    "supplierProductId": 4270,
+    "supplierAvailability": "available",
+    "name": "Optimus in Red 100ml",
+    "brand": "Yves Dorgeval",
+    "price": 55000,
+    "gender": "masculino",
+    "category": "perfumería",
+    "size": "100ml",
+    "image": "/imagenes/redyves/regular/optimus-in-red-100ml-4270.webp",
+    "description": "Fragancia Yves Dorgeval de 100 ml. Consultá por sus notas olfativas.",
+    "notes": {
+      "top": [],
+      "middle": [],
+      "base": []
+    }
+  },
+  {
+    "supplierProductId": 4271,
+    "supplierAvailability": "available",
+    "name": "Tonka Orientale 100ml",
+    "brand": "Yves Dorgeval",
+    "price": 55000,
+    "gender": "masculino",
+    "category": "perfumería",
+    "size": "100ml",
+    "image": "/imagenes/redyves/regular/tonka-orientale-100ml-4271.webp",
+    "description": "Fragancia Yves Dorgeval de 100 ml. Consultá por sus notas olfativas.",
+    "notes": {
+      "top": [],
+      "middle": [],
+      "base": []
+    }
+  },
 ];

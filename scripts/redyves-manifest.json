@@ -2450,5 +2450,37 @@
   "4256": {
     "sourceUrl": "/productos/producto-4256-1795455740398.webp",
     "localPath": "/imagenes/redyves/regular/caja-x-6-vino-artesano-argento-mendoza-arg-4256.webp"
+  },
+  "4263": {
+    "sourceUrl": "/productos/producto-4263-1796484961602.webp",
+    "localPath": "/imagenes/redyves/regular/turin-24-120ml-4263.webp"
+  },
+  "4264": {
+    "sourceUrl": "/productos/producto-4264-1796657842307.webp",
+    "localPath": "/imagenes/redyves/regular/summer-bomb-100ml-4264.webp"
+  },
+  "4267": {
+    "sourceUrl": "/productos/producto-4267-1796819086415.webp",
+    "localPath": "/imagenes/redyves/regular/livre-100ml-4267.webp"
+  },
+  "4270": {
+    "sourceUrl": "/productos/producto-4270-1797085681127.webp",
+    "localPath": "/imagenes/redyves/regular/optimus-in-red-100ml-4270.webp"
+  },
+  "4271": {
+    "sourceUrl": "/productos/producto-4271-1797085974959.webp",
+    "localPath": "/imagenes/redyves/regular/tonka-orientale-100ml-4271.webp"
+  },
+  "4265": {
+    "sourceUrl": "/productos/producto-4265-1796484984468.webp",
+    "localPath": "/imagenes/redyves/probador/probador-turin-24-10ml-4265.webp"
+  },
+  "4266": {
+    "sourceUrl": "/productos/producto-4266-1796657864149.webp",
+    "localPath": "/imagenes/redyves/probador/probador-summer-bomb-10ml-4266.webp"
+  },
+  "4268": {
+    "sourceUrl": "/productos/producto-4268-1796819135003.webp",
+    "localPath": "/imagenes/redyves/probador/probador-livre-10ml-4268.webp"
   }
 }

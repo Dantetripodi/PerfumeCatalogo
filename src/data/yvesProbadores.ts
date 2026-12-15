@@ -2859,4 +2859,97 @@ export const yvesProbadores: PerfumeInput[] = [
       base: ["Haba tonka","Sándalo","Ámbar","Ámbar gris"],
     },
   },
+  {
+    "supplierProductId": 4265,
+    "supplierAvailability": "available",
+    "name": "Probador Turin 24 10ml",
+    "brand": "Yves Dorgeval",
+    "price": 10000,
+    "gender": "unisex",
+    "category": "frutal",
+    "size": "10ml",
+    "image": "/imagenes/redyves/probador/probador-turin-24-10ml-4265.webp",
+    "description": "Probador de Turin 24. Apertura frutal de mango y cítricos, con flores y un fondo de pachulí. Inspirado en Torino 24 de Xerjoff.",
+    "notes": {
+      "top": [
+        "Mango",
+        "Bergamota",
+        "Mandarina",
+        "Ciruela"
+      ],
+      "middle": [
+        "Flor de azahar del naranjo",
+        "Flor de loto rosa",
+        "Styrax"
+      ],
+      "base": [
+        "Almizcle blanco",
+        "Musgo",
+        "Pachulí"
+      ]
+    }
+  },
+  {
+    "supplierProductId": 4266,
+    "supplierAvailability": "available",
+    "name": "Probador Summer Bomb 10ml",
+    "brand": "Yves Dorgeval",
+    "price": 10000,
+    "gender": "unisex",
+    "category": "frutal",
+    "size": "10ml",
+    "image": "/imagenes/redyves/probador/probador-summer-bomb-10ml-4266.webp",
+    "description": "Probador de Summer Bomb. Fragancia tropical de mango, piña y coco. Por sus notas frescas y tropicales, se recomienda para primavera y verano.",
+    "notes": {
+      "top": [
+        "Mango",
+        "Piña",
+        "Coco",
+        "Bergamota",
+        "Ron blanco"
+      ],
+      "middle": [
+        "Leche de coco",
+        "Flores blancas",
+        "Notas marinas"
+      ],
+      "base": [
+        "Almizcle",
+        "Sándalo",
+        "Ámbar",
+        "Vetiver"
+      ]
+    }
+  },
+  {
+    "supplierProductId": 4268,
+    "supplierAvailability": "available",
+    "name": "Probador Livre 10ml",
+    "brand": "Yves Dorgeval",
+    "price": 10000,
+    "gender": "femenino",
+    "category": "aromático amaderado",
+    "size": "10ml",
+    "image": "/imagenes/redyves/probador/probador-livre-10ml-4268.webp",
+    "description": "Probador de Livre. Combina lavanda y mandarina con azahar, jazmín y vainilla de Madagascar.",
+    "notes": {
+      "top": [
+        "Lavanda",
+        "Mandarina",
+        "Grosellas negras",
+        "Petit grain"
+      ],
+      "middle": [
+        "Flor de azahar del naranjo",
+        "Jazmín",
+        "Lavanda"
+      ],
+      "base": [
+        "Vainilla de Madagascar",
+        "Almizcle",
+        "Cedro",
+        "Ámbar gris"
+      ]
+    }
+  },
 ];
