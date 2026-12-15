@@ -63,9 +63,14 @@ function parseAmount(raw: string, unit?: string) {
 
 export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, perfumes: Perfume[] = []): AdvisorIntent {
   let text = fold(message);
-  const intent: AdvisorIntent = previous
-    ? { ...previous, context: [...previous.context], profile: [...previous.profile], avoid: [...previous.avoid],
-      excludedNotes: [...previous.excludedNotes], origins: { ...previous.origins } }
+  // A standalone context starts a new search. Explicit follow-ups keep the
+  // other preferences, such as "y para invierno" or "no, mejor otoño".
+  const hasContext = /\b(verano|estival|primavera|otono|invierno|calor|frio|cita|cena|almuerzo|comida|restaurante|oficina|trabajo|laburo|facultad|estudio|fiesta|boliche|discoteca|casual|diario|noche|nocturno|nocturna|tarde|mediodia|manana)\b/.test(text);
+  const followUp = /^(?:y\b|tambien\b|pero\b|ademas\b|no\b|mejor\b|en vez de\b|que sea\b|que sean\b)/.test(text);
+  const prior = hasContext && !followUp ? undefined : previous;
+  const intent: AdvisorIntent = prior
+    ? { ...prior, context: [...prior.context], profile: [...prior.profile], avoid: [...prior.avoid],
+      excludedNotes: [...prior.excludedNotes], origins: { ...prior.origins } }
     : empty();
   intent.ambiguous = false;
   intent.unsupported = false;
@@ -147,10 +152,21 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
     [/\b(verano|estival)\b/, "summer"], [/\bprimavera\b/, "spring"],
     [/\botono\b/, "autumn"], [/\binvierno\b/, "winter"]
   ];
-  for (const [pattern, value] of seasons) if (has(text, pattern)) set("season", value);
-  if (/\b(calor|caluroso|calurosa|hace caliente)\b/.test(text)) set("climate", "hot");
-  else if (/\b(frio|fria|hace fresco)\b/.test(text)) set("climate", "cold");
-  else if (/\b(templado|templada|clima suave)\b/.test(text)) set("climate", "mild");
+  for (const [pattern, value] of seasons) if (has(text, pattern)) {
+    set("season", value);
+    delete intent.climate;
+    delete intent.origins.climate;
+  }
+  const climate = /\b(calor|caluroso|calurosa|hace caliente)\b/.test(text) ? "hot"
+    : /\b(frio|fria|hace fresco)\b/.test(text) ? "cold"
+      : /\b(templado|templada|clima suave)\b/.test(text) ? "mild" : undefined;
+  if (climate) {
+    if (!seasons.some(([pattern]) => pattern.test(text))) {
+      delete intent.season;
+      delete intent.origins.season;
+    }
+    set("climate", climate);
+  }
   const occasions: [RegExp, NonNullable<AdvisorIntent["occasion"]>][] = [
     [/\b(cita|cena romantica)\b/, "date"], [/\b(almuerzo|comida|restaurante|cenar|cena)\b/, "meal"],
     [/\b(oficina|trabajo|laburo|facultad|estudio)\b/, "office"],
@@ -175,12 +191,35 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
   return intent;
 }
 
-function affinity(facets: Record<string, number>, weights: Record<string, number>) {
-  const positive = Math.max(0, ...Object.entries(weights).filter(([, w]) => w > 0)
-    .map(([facet, w]) => Math.min(1, (facets[facet] ?? 0) * 4) * w));
-  const negative = Math.max(0, ...Object.entries(weights).filter(([, w]) => w < 0)
-    .map(([facet, w]) => Math.min(1, (facets[facet] ?? 0) * 4) * -w));
-  return Math.max(0, positive - negative);
+function affinity(perfume: Perfume, weights: Record<string, number>) {
+  let total = 0;
+  let stages = 0;
+  for (const stage of ["top", "middle", "base"] as const) {
+    const notes = [...new Set((perfume.notes?.[stage] ?? []).map(fold).filter(Boolean))];
+    if (!notes.length) continue;
+    const weight = rules.stageWeights[stage];
+    stages += weight;
+    const stageScore = notes.reduce((sum, raw) => {
+      const facets = findNote(raw)?.facets ?? [];
+      const positive = Math.max(0, ...facets.map(f => weights[f] ?? 0));
+      const negative = Math.max(0, ...facets.map(f => -(weights[f] ?? 0)));
+      return sum + positive - negative;
+    }, 0) / notes.length;
+    // Sparse pyramids provide less evidence than several declared notes.
+    total += weight * stageScore * (0.75 + 0.25 * Math.min(notes.length / 3, 1));
+  }
+  return stages ? Math.max(0, total / stages) : 0;
+}
+
+function declaredSeasons(perfume: Perfume): string[] {
+  // The normalized season field is inferred from category, so use only an
+  // explicit season statement in the catalog description.
+  const description = fold(perfume.description ?? "");
+  const label = description.match(/temporada ideal:\s*([^.|]+)/)?.[1]
+    ?? description.match(/se recomienda para\s+([^.|]+)/)?.[1] ?? "";
+  if (/todo el ano|todas las estaciones/.test(label)) return [];
+  return ["summer", "spring", "autumn", "winter"].filter((_, index) =>
+    [/\bverano\b/, /\bprimavera\b/, /\botono\b/, /\binvierno\b/][index].test(label));
 }
 
 export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): AdvisorResult {
@@ -202,6 +241,12 @@ export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): Adv
     if (["out-of-stock", "not-listed"].includes(perfume.supplierAvailability ?? "unknown")) { discard("proveedor sin disponibilidad"); continue; }
     if (intent.name && nameKey(perfume.name) !== intent.name) { discard("nombre"); continue; }
     if (intent.gender && perfume.gender !== intent.gender && perfume.gender !== "unisex") { discard("género"); continue; }
+    const targetSeason = intent.climate === "hot" ? "summer" : intent.climate === "cold" ? "winter"
+      : intent.climate ? undefined : intent.season;
+    const seasons = declaredSeasons(perfume);
+    if (targetSeason && seasons.length && !seasons.includes(targetSeason)) {
+      discard("temporada declarada diferente"); continue;
+    }
     if (intent.price) {
       const p = perfume.price;
       const { kind, amount, upper } = intent.price;
@@ -242,21 +287,24 @@ export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): Adv
     const climateWeights = climateKey ? rules.climate[climateKey] : undefined;
     if (occasionWeights || timeWeights) {
       const value = occasionWeights && timeWeights
-        ? 0.8 * affinity(profile.facets, occasionWeights) + 0.2 * affinity(profile.facets, timeWeights)
-        : affinity(profile.facets, occasionWeights ?? timeWeights!);
+        ? 0.8 * affinity(perfume, occasionWeights) + 0.2 * affinity(perfume, timeWeights)
+        : affinity(perfume, occasionWeights ?? timeWeights!);
       if (intent.strictContext && value === 0) { discard("ocasión sin evidencia"); continue; }
       add(rules.weights.occasion, value, "Ocasión", [...Object.keys(occasionWeights ?? {}), ...Object.keys(timeWeights ?? {})]
         .filter(f => (profile.facets[f] ?? 0) > 0));
     }
     if (climateWeights) {
-      const value = affinity(profile.facets, climateWeights);
+      const declaredMatch = !!targetSeason && seasons.includes(targetSeason);
+      const value = Math.min(1, affinity(perfume, climateWeights) + (declaredMatch ? 0.4 : 0));
       if (intent.strictContext && value === 0) { discard("clima sin evidencia"); continue; }
       add(rules.weights.climate, value, "Clima", Object.keys(climateWeights).filter(f => (climateWeights[f as keyof typeof climateWeights] as number) > 0 && (profile.facets[f] ?? 0) > 0));
+      if (declaredMatch) reasons.unshift("La ficha indica la temporada solicitada.");
     }
     if (intent.intensity) active += rules.weights.intensity; // No verified intensity in the catalog contract.
     const requiresAroma = !!(intent.profile.length || intent.occasion || intent.time || climateKey);
     if (requiresAroma && !intent.name && !reasons.length) { discard("evidencia olfativa insuficiente"); continue; }
-    result.push({ perfume, score: active ? score / active * 100 : 0, coverage: profile.coverage,
+    const genderBonus = intent.gender && perfume.gender === intent.gender ? 2 : 0;
+    result.push({ perfume, score: (active ? score / active * 100 : 0) + genderBonus, coverage: profile.coverage,
       reasons, reason: reasons[0] ?? (intent.name ? "Coincide con el nombre del catálogo."
         : intent.excludedNotes.length ? `No figura ${intent.excludedNotes.join(", ")} entre las notas declaradas.`
           : intent.avoid.length ? "Se ordena según la presencia de las facetas que preferís evitar."

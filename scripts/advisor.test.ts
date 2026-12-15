@@ -117,3 +117,40 @@ test("local catalog exact price results follow current inventory", () => {
     if (!eligible.some(p => p.price === price)) assert.equal(result.length, 0);
   }
 });
+
+test("standalone searches clear old filters while explicit follow-ups retain them", () => {
+  const first = parse("40 verano");
+  for (const query of ["verano", "Dame opciones para el verano", "Para una fiesta", "Verano hombre", "Para una noche"]) {
+    const next = parseAdvisorMessage(query, first);
+    assert.equal(next.price, undefined, query);
+    assert.ok(next.context.length, query);
+  }
+  const priced = parse("55 verano masculino");
+  const followUp = parseAdvisorMessage("y para una cita", priced);
+  assert.deepEqual(followUp.price, priced.price);
+  assert.equal(followUp.gender, "masculino");
+  assert.equal(followUp.season, "summer");
+  assert.equal(followUp.occasion, "date");
+  const changed = parseAdvisorMessage("no, mejor invierno", parse("55 verano hace calor"));
+  assert.equal(changed.season, "winter");
+  assert.equal(changed.climate, undefined);
+  assert.deepEqual(changed.price, { kind: "exact", amount: 55000 });
+  assert.equal(parseAdvisorMessage("y hace frío", priced).season, undefined);
+});
+
+test("season labels outweigh isolated fresh notes and exclude conflicting seasons", () => {
+  const citrus = product({ id: 20, name: "Cítrico", description: "Temporada ideal: Primavera — Verano.",
+    notes: { top: ["Bergamota"], middle: ["Lavanda"], base: ["Cedro"] } });
+  const winter = product({ id: 21, name: "Cálido", description: "Temporada ideal: Otoño — Invierno.",
+    notes: { top: ["Bergamota"], middle: ["Lavanda"], base: ["Vainilla", "Ámbar"] } });
+  const tropical = product({ id: 22, name: "Tropical", description: "Se recomienda para primavera y verano.",
+    notes: { top: ["Mango", "Piña", "Bergamota"], middle: ["Coco"], base: ["Ámbar"] } });
+  const summer = matches("verano hombre", [winter, citrus, tropical]);
+  assert.deepEqual(summer.map(m => m.perfume.id).sort(), [20, 22]);
+  assert.ok(summer.every(m => m.reason.includes("temporada")));
+  assert.equal(matches("invierno", [citrus, winter])[0].perfume.id, 21);
+  const catalogSummer = matches("55 verano", perfumes);
+  assert.ok(catalogSummer.some(m => m.perfume.name === "Summer Bomb 100ml"));
+  assert.ok(!catalogSummer.some(m => m.perfume.name === "Naxus 100ml"));
+  assert.ok(!matches("verano hombre", perfumes).some(m => m.perfume.gender === "femenino"));
+});
