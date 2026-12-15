@@ -154,3 +154,16 @@ test("season labels outweigh isolated fresh notes and exclude conflicting season
   assert.ok(!catalogSummer.some(m => m.perfume.name === "Naxus 100ml"));
   assert.ok(!matches("verano hombre", perfumes).some(m => m.perfume.gender === "femenino"));
 });
+
+test("plural gender requests never return the opposite catalog gender", () => {
+  const female = product({ id: 30, gender: "femenino", description: "Temporada ideal: Verano." });
+  const male = product({ id: 31, gender: "masculino", description: "Temporada ideal: Verano." });
+  const unisex = product({ id: 32, gender: "unisex", description: "Temporada ideal: Verano." });
+  for (const query of ["perfumes para el verano masculinos", "verano hombres", "noche de verano para caballeros"]) {
+    const intent = parse(query);
+    assert.equal(intent.gender, "masculino", query);
+    assert.deepEqual(matches(query, [female, male, unisex]).map(m => m.perfume.id).sort(), [31, 32], query);
+  }
+  assert.equal(parse("para el verano").gender, undefined);
+  assert.equal(parse("perfumes femeninos").gender, "femenino");
+});
