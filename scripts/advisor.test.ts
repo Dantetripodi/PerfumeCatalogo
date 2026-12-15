@@ -147,7 +147,7 @@ test("season labels outweigh isolated fresh notes and exclude conflicting season
     notes: { top: ["Mango", "Piña", "Bergamota"], middle: ["Coco"], base: ["Ámbar"] } });
   const summer = matches("verano hombre", [winter, citrus, tropical]);
   assert.deepEqual(summer.map(m => m.perfume.id).sort(), [20, 22]);
-  assert.ok(summer.every(m => m.reason.includes("temporada")));
+  assert.ok(summer.every(m => m.reasons.some(reason => reason.includes("temporada"))));
   assert.equal(matches("invierno", [citrus, winter])[0].perfume.id, 21);
   const catalogSummer = matches("55 verano", perfumes);
   assert.ok(catalogSummer.some(m => m.perfume.name === "Summer Bomb 100ml"));
@@ -166,4 +166,27 @@ test("plural gender requests never return the opposite catalog gender", () => {
   }
   assert.equal(parse("para el verano").gender, undefined);
   assert.equal(parse("perfumes femeninos").gender, "femenino");
+});
+
+test("combined searches require separate evidence for each requested context", () => {
+  const summerOnly = product({ id: 40, name: "Verano", gender: "masculino",
+    description: "Temporada ideal: Verano.",
+    notes: { top: ["Bergamota", "Limón"], middle: ["Menta"], base: [] } });
+  const partyOnly = product({ id: 41, name: "Fiesta", gender: "masculino",
+    notes: { top: ["Canela"], middle: ["Azafrán"], base: ["Vainilla", "Ámbar"] } });
+  const both = product({ id: 42, name: "Combinado", gender: "masculino",
+    description: "Temporada ideal: Primavera - Verano.",
+    notes: { top: ["Bergamota", "Limón"], middle: ["Menta"], base: ["Sándalo", "Ámbar"] } });
+  const list = [summerOnly, partyOnly, both];
+  const party = matches("verano para una fiesta masculino", list);
+  assert.deepEqual(party.map(m => m.perfume.id), [42]);
+  assert.ok(party[0].reasons.some(r => r.startsWith("Clima:")));
+  assert.ok(party[0].reasons.some(r => r.startsWith("Ocasión:")));
+  const night = matches("noche de verano masculino", list);
+  assert.deepEqual(night.map(m => m.perfume.id), [42]);
+  assert.ok(night[0].reasons.some(r => r.startsWith("Momento:")));
+  const priced = matches("55 verano para fiesta masculino", [...list, product({ ...both, id: 43, price: 60000 })]);
+  assert.deepEqual(priced.map(m => m.perfume.id), [42]);
+  const newArrival = product({ ...both, id: 44, name: "Ingreso nuevo" });
+  assert.ok(matches("verano para fiesta masculino", [...list, newArrival]).some(m => m.perfume.id === 44));
 });
