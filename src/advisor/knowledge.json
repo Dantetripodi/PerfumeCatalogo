@@ -1,0 +1,999 @@
+{
+  "version": "1.0.0",
+  "sources": {
+    "families": "https://perfumesociety.org/discover-perfume/an-introduction/fragrance-families/",
+    "bergamot": "https://perfumesociety.org/ingredients-post/bergamot/",
+    "notes": "https://perfumesociety.org/frequently-asked-questions/",
+    "wheel": "https://www.fragrancesoftheworld.com/Docs/Fragrance-Wheels-2024.pdf"
+  },
+  "review": "2026-12-15",
+  "notes": [
+    {
+      "id": "bergamota",
+      "aliases": [
+        "bergamota de calabria"
+      ],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "bergamot"
+    },
+    {
+      "id": "limon",
+      "aliases": [
+        "limon de amalfi",
+        "ralladura de limon",
+        "limon de amalfi (lima de amalfi)",
+        "limon (lima acida)"
+      ],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "lima",
+      "aliases": [
+        "lima acida"
+      ],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "naranja",
+      "aliases": [
+        "naranja tangerina"
+      ],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "mandarina",
+      "aliases": [
+        "mandarina verde",
+        "mandarina roja",
+        "jugosa mandarina verde"
+      ],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "pomelo",
+      "aliases": [
+        "toronja (pomelo)",
+        "toronja"
+      ],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "yuzu",
+      "aliases": [],
+      "facets": [
+        "citrico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "jazmin",
+      "aliases": [
+        "jazmin sambac"
+      ],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "rosa",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "gardenia",
+      "aliases": [
+        "gardenia floreciente"
+      ],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "violeta",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "iris",
+      "aliases": [
+        "raiz de lirio"
+      ],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "peonia",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "magnolia",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "nardo",
+      "aliases": [
+        "tuberosa"
+      ],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "neroli",
+      "aliases": [
+        "azahar",
+        "flor de azahar",
+        "flor de azahar del naranjo",
+        "flor de naranjo"
+      ],
+      "facets": [
+        "floral",
+        "citrico"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ylang ylang",
+      "aliases": [
+        "ylang-ylang"
+      ],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "lavanda",
+      "aliases": [
+        "lavanda silvestre"
+      ],
+      "facets": [
+        "aromatico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "salvia",
+      "aliases": [
+        "esclarea"
+      ],
+      "facets": [
+        "aromatico",
+        "verde"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "romero",
+      "aliases": [],
+      "facets": [
+        "aromatico",
+        "verde"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "menta",
+      "aliases": [],
+      "facets": [
+        "verde",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "albahaca",
+      "aliases": [],
+      "facets": [
+        "verde",
+        "aromatico"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "vetiver",
+      "aliases": [
+        "vetiver de haiti"
+      ],
+      "facets": [
+        "amaderado",
+        "verde"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cedro",
+      "aliases": [
+        "cedro de virginia"
+      ],
+      "facets": [
+        "amaderado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "sandalo",
+      "aliases": [],
+      "facets": [
+        "amaderado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "pachuli",
+      "aliases": [],
+      "facets": [
+        "amaderado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "madera de gaiac",
+      "aliases": [
+        "madera de guaiac"
+      ],
+      "facets": [
+        "amaderado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "madera de oud",
+      "aliases": [
+        "oud"
+      ],
+      "facets": [
+        "amaderado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "musgo de roble",
+      "aliases": [
+        "roble",
+        "musgo"
+      ],
+      "facets": [
+        "verde",
+        "amaderado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "vainilla",
+      "aliases": [
+        "vainilla de madagascar",
+        "vainilla suave"
+      ],
+      "facets": [
+        "dulce",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "haba tonka",
+      "aliases": [
+        "tonka",
+        "hana tonka",
+        "cumarina"
+      ],
+      "facets": [
+        "dulce",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "caramelo",
+      "aliases": [
+        "caramelo de fresa efervescente"
+      ],
+      "facets": [
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "praline",
+      "aliases": [
+        "pralinee"
+      ],
+      "facets": [
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "miel",
+      "aliases": [],
+      "facets": [
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cacao",
+      "aliases": [
+        "chocolate"
+      ],
+      "facets": [
+        "dulce",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "benjui",
+      "aliases": [],
+      "facets": [
+        "calido",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ambar",
+      "aliases": [],
+      "facets": [
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "canela",
+      "aliases": [],
+      "facets": [
+        "especiado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cardamomo",
+      "aliases": [],
+      "facets": [
+        "especiado",
+        "aromatico"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "pimienta",
+      "aliases": [
+        "pimienta rosa",
+        "pimienta negra",
+        "pimienta de sichuan"
+      ],
+      "facets": [
+        "especiado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "nuez moscada",
+      "aliases": [],
+      "facets": [
+        "especiado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "jengibre",
+      "aliases": [],
+      "facets": [
+        "especiado",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "azafran",
+      "aliases": [],
+      "facets": [
+        "especiado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "manzana",
+      "aliases": [
+        "manzana verde"
+      ],
+      "facets": [
+        "frutal",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "pera",
+      "aliases": [],
+      "facets": [
+        "frutal",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "durazno",
+      "aliases": [],
+      "facets": [
+        "frutal",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "mango",
+      "aliases": [],
+      "facets": [
+        "frutal",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "piña",
+      "aliases": [],
+      "facets": [
+        "frutal",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "frambuesa",
+      "aliases": [],
+      "facets": [
+        "frutal",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "grosella negra",
+      "aliases": [
+        "grosellas negras"
+      ],
+      "facets": [
+        "frutal"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "calone",
+      "aliases": [
+        "notas marinas"
+      ],
+      "facets": [
+        "acuatico",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "almizcle",
+      "aliases": [
+        "almizcle blanco",
+        "almizcle suave"
+      ],
+      "facets": [
+        "almizclado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cuero",
+      "aliases": [],
+      "facets": [
+        "calido",
+        "amaderado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ambar gris",
+      "aliases": [],
+      "facets": [
+        "almizclado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "geranio",
+      "aliases": [],
+      "facets": [
+        "floral",
+        "aromatico",
+        "verde"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "notas amaderadas",
+      "aliases": [
+        "madera"
+      ],
+      "facets": [
+        "amaderado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cachemira",
+      "aliases": [
+        "madera de cachemira"
+      ],
+      "facets": [
+        "amaderado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cafe",
+      "aliases": [],
+      "facets": [
+        "dulce",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ciruela",
+      "aliases": [
+        "ciruela mirabel"
+      ],
+      "facets": [
+        "frutal",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "fresia",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "incienso",
+      "aliases": [
+        "incienso de olibano"
+      ],
+      "facets": [
+        "calido",
+        "especiado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ladano",
+      "aliases": [],
+      "facets": [
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "orquidea",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "amberwood",
+      "aliases": [],
+      "facets": [
+        "amaderado",
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ambroxan",
+      "aliases": [],
+      "facets": [
+        "amaderado",
+        "almizclado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cilantro",
+      "aliases": [],
+      "facets": [
+        "aromatico",
+        "especiado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "clavel",
+      "aliases": [],
+      "facets": [
+        "floral",
+        "especiado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "especias",
+      "aliases": [],
+      "facets": [
+        "especiado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "heliotropo",
+      "aliases": [],
+      "facets": [
+        "floral",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "lirio de los valles",
+      "aliases": [
+        "lirio del valle",
+        "lirio"
+      ],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "abedul",
+      "aliases": [],
+      "facets": [
+        "amaderado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "anis",
+      "aliases": [
+        "anis estrellado"
+      ],
+      "facets": [
+        "especiado",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "azucar",
+      "aliases": [],
+      "facets": [
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "coco",
+      "aliases": [],
+      "facets": [
+        "dulce",
+        "frutal"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "notas verdes",
+      "aliases": [
+        "acordes verdes"
+      ],
+      "facets": [
+        "verde",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "tabaco",
+      "aliases": [],
+      "facets": [
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cipres",
+      "aliases": [],
+      "facets": [
+        "verde",
+        "amaderado"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "flor de almendro",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "mirra",
+      "aliases": [],
+      "facets": [
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "notas afrutadas",
+      "aliases": [
+        "frutas tropicales"
+      ],
+      "facets": [
+        "frutal"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "pepino",
+      "aliases": [],
+      "facets": [
+        "fresco",
+        "verde"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "te",
+      "aliases": [],
+      "facets": [
+        "aromatico",
+        "verde"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "acorde goloso",
+      "aliases": [],
+      "facets": [
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "almendra",
+      "aliases": [
+        "almendra amarga"
+      ],
+      "facets": [
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "cereza",
+      "aliases": [
+        "cereza negra"
+      ],
+      "facets": [
+        "frutal",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "fresa",
+      "aliases": [],
+      "facets": [
+        "frutal",
+        "dulce"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "flores blancas",
+      "aliases": [],
+      "facets": [
+        "floral"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "hierba",
+      "aliases": [
+        "hojas verdes"
+      ],
+      "facets": [
+        "verde",
+        "fresco"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "ambar blanco",
+      "aliases": [
+        "ambar calido",
+        "ambar suave"
+      ],
+      "facets": [
+        "calido"
+      ],
+      "source": "families"
+    },
+    {
+      "id": "tomillo",
+      "aliases": [],
+      "facets": [
+        "aromatico",
+        "verde"
+      ],
+      "source": "families"
+    }
+  ],
+  "rules": {
+    "stageWeights": {
+      "top": 0.4,
+      "middle": 0.35,
+      "base": 0.25
+    },
+    "weights": {
+      "taste": 40,
+      "occasion": 30,
+      "climate": 20,
+      "intensity": 10
+    },
+    "climate": {
+      "summer": {
+        "fresco": 1,
+        "citrico": 0.9,
+        "acuatico": 0.9,
+        "verde": 0.7,
+        "frutal": 0.5,
+        "calido": -0.35
+      },
+      "spring": {
+        "floral": 1,
+        "verde": 0.9,
+        "citrico": 0.8,
+        "frutal": 0.6
+      },
+      "autumn": {
+        "aromatico": 1,
+        "amaderado": 1,
+        "especiado": 0.8,
+        "dulce": 0.5
+      },
+      "winter": {
+        "calido": 1,
+        "dulce": 0.8,
+        "amaderado": 0.9,
+        "especiado": 0.8
+      },
+      "hot": {
+        "fresco": 1,
+        "citrico": 0.9,
+        "acuatico": 0.9,
+        "verde": 0.7,
+        "calido": -0.35
+      },
+      "mild": {
+        "verde": 0.8,
+        "aromatico": 0.8,
+        "floral": 0.7,
+        "amaderado": 0.6
+      },
+      "cold": {
+        "calido": 1,
+        "dulce": 0.8,
+        "amaderado": 0.9,
+        "especiado": 0.8
+      }
+    },
+    "occasion": {
+      "casual": {
+        "fresco": 1,
+        "aromatico": 0.8,
+        "floral": 0.7
+      },
+      "date": {
+        "floral": 1,
+        "amaderado": 0.8,
+        "especiado": 0.8,
+        "dulce": 0.7
+      },
+      "meal": {
+        "floral": 0.8,
+        "fresco": 0.8,
+        "aromatico": 0.8
+      },
+      "office": {
+        "fresco": 1,
+        "aromatico": 1,
+        "verde": 0.8
+      },
+      "party": {
+        "calido": 0.9,
+        "dulce": 0.9,
+        "especiado": 0.8
+      }
+    },
+    "provenance": "Afinidades editoriales de DT Fragancias, revisables. Las fuentes describen vocabulario y familias generales, no certifican productos ni idoneidad.",
+    "time": {
+      "day": {
+        "fresco": 0.8,
+        "aromatico": 0.7
+      },
+      "afternoon": {
+        "fresco": 0.8,
+        "floral": 0.7,
+        "aromatico": 0.6
+      },
+      "night": {
+        "calido": 0.8,
+        "especiado": 0.7,
+        "amaderado": 0.7,
+        "floral": 0.6
+      }
+    }
+  },
+  "noteReview": {
+    "defaultStatus": "provisional-editorial",
+    "sourceScope": "Las fuentes de familias aportan vocabulario general. Las asociaciones individuales de notas con facetas son hipótesis editoriales provisionales y requieren revisión olfativa. La ficha de bergamota respalda su carácter cítrico fresco."
+  }
+}
