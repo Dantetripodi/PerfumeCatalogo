@@ -168,6 +168,19 @@ test("plural gender requests never return the opposite catalog gender", () => {
   assert.equal(parse("perfumes femeninos").gender, "femenino");
 });
 
+test("singular and plural gender words filter night searches", () => {
+  for (const query of ["Perfume de noche de mujer", "noche para mujeres", "perfumes femeninos de noche", "noche para ella"]) {
+    const intent = parse(query);
+    assert.equal(intent.gender, "femenino", query);
+    const result = evaluateAdvisor(perfumes, intent);
+    assert.ok(result.matches.length > 0, query);
+    assert.ok(result.matches.every(m => m.perfume.gender !== "masculino"), query);
+  }
+  for (const query of ["noche para un varón", "noche para varones", "noche para hombre"]) {
+    assert.equal(parse(query).gender, "masculino", query);
+  }
+});
+
 test("combined searches require separate evidence for each requested context", () => {
   const summerOnly = product({ id: 40, name: "Verano", gender: "masculino",
     description: "Temporada ideal: Verano.",
