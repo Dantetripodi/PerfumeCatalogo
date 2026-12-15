@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Perfume } from "../types";
 import { useDebounce } from "./useDebounce";
 import { useRemotePerfumes } from "./useRemotePerfumes";
-import { CatalogFilters, EMPTY_FILTERS, queryCatalog } from "../data/catalogQuery";
+import { CatalogFilters, EMPTY_FILTERS, queryCatalog, collectionForSearch } from "../data/catalogQuery";
 
 /** Divisible by the 2, 3 and 4 column grids so a batch never leaves a ragged row. */
 const PAGE_SIZE = 24;
@@ -56,6 +56,10 @@ export function usePerfumeCatalog() {
 
   const handleSearch = (q: string) => {
     setSearchQuery(q);
+    setFilters(prev => {
+      const collection = collectionForSearch(prev.collection, q);
+      return collection === prev.collection ? prev : { ...prev, collection };
+    });
     setVisibleCount(PAGE_SIZE);
   };
 

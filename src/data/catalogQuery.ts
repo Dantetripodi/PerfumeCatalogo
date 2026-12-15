@@ -6,7 +6,7 @@
  * kept free of hooks: it can be reasoned about, reused and tested by calling it
  * with an array and reading the result.
  */
-import { Perfume } from "../types";
+import type { Perfume } from "../types";
 
 export interface CatalogFilters {
   collection: string;
@@ -26,29 +26,41 @@ export const EMPTY_FILTERS: CatalogFilters = {
   sort: "featured",
 };
 
-/**
- * Lowercases and drops diacritics. Nobody types "Acqua di Giò" with the accent,
- * and half the catalog's searchable text carries one — the fragrance it is
- * inspired by, the olfactory family, the notes.
- */
-function foldAccents(value: string): string {
-  return value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+/** Normalize accents and punctuation so names and notes work with everyday spelling. */
+function foldSearch(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-/** Matches a query against every field a customer might plausibly type. */
-export function matchesSearch(perfume: Perfume, query: string): boolean {
-  const q = foldAccents(query);
+function searchFields(perfume: Perfume): string[] {
+  return [
+    perfume.name, perfume.brand, perfume.category, perfume.description,
+    ...perfume.notes.top, ...perfume.notes.middle, ...perfume.notes.base, ...perfume.tags,
+  ].map(foldSearch);
+}
 
-  return (
-    foldAccents(perfume.name).includes(q) ||
-    foldAccents(perfume.brand).includes(q) ||
-    foldAccents(perfume.description).includes(q) ||
-    foldAccents(perfume.category).includes(q) ||
-    perfume.notes.top.some(note => foldAccents(note).includes(q)) ||
-    perfume.notes.middle.some(note => foldAccents(note).includes(q)) ||
-    perfume.notes.base.some(note => foldAccents(note).includes(q)) ||
-    perfume.tags.some(tag => foldAccents(tag).includes(q))
-  );
+/** Match every word, even when the words appear in different fields. */
+export function matchesSearch(perfume: Perfume, query: string): boolean {
+  const words = foldSearch(query).split(" ").filter(Boolean);
+  const fields = searchFields(perfume);
+  return words.every(word => fields.some(field => field.includes(word)));
+}
+
+/** Prefer a product name or brand over a mention in a description. */
+function searchScore(perfume: Perfume, query: string): number {
+  const q = foldSearch(query);
+  if (!q) return 0;
+  const name = foldSearch(perfume.name);
+  const brand = foldSearch(perfume.brand);
+  const words = q.split(" ");
+  return (name === q ? 100 : name.startsWith(q) ? 60 : 0)
+    + (brand === q ? 30 : 0)
+    + words.reduce((score, word) => score + (name.includes(word) ? 8 : brand.includes(word) ? 4 : 0), 0);
+}
+
+/** Search spans all products when the default featured view is active. */
+export function collectionForSearch(collection: string, query: string): string {
+  return query.trim() && collection === "featured" ? "all" : collection;
 }
 
 function matchesCollectionChip(perfume: Perfume, collection: string): boolean {
@@ -113,5 +125,9 @@ export function sortPerfumes(perfumes: Perfume[], sort: string): Perfume[] {
 }
 
 export function queryCatalog(perfumes: Perfume[], filters: CatalogFilters, search: string): Perfume[] {
-  return sortPerfumes(filterPerfumes(perfumes, filters, search), filters.sort);
+  const filtered = filterPerfumes(perfumes, filters, search);
+  if (foldSearch(search) && filters.sort === "featured") {
+    return filtered.sort((a, b) => searchScore(b, search) - searchScore(a, search) || featuredScore(b) - featuredScore(a));
+  }
+  return sortPerfumes(filtered, filters.sort);
 }
