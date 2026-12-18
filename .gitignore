@@ -30,3 +30,6 @@ dist-ssr
 # Local-only folders (not part of the app)
 src_OLD_backup/
 ImagenesPublicidades/
+
+# iCloud/Finder conflict copies ("file 2.ts", "photo 3.webp")
+* [0-9].*
