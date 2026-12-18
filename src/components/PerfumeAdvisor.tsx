@@ -1,9 +1,12 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { Check, MessageCircle, Send, ShoppingBag, Sparkles, X } from "lucide-react";
 import type { Perfume } from "../types";
 import { AdvisorIntent, evaluateAdvisor, parseAdvisorMessage } from "../advisor/recommend";
 import { formatPrice } from "../utils/price";
 import { advisorContextKey, saveAdvisorFeedback, stableProductKey } from "../advisor/feedback";
+import { logAdvisorQuery } from "../advisor/queryLog";
+import { useCart } from "../context/useCart";
+import { buildProductInquiryMessage, buildWhatsappUrl } from "../utils/whatsapp";
 
 interface Props {
   perfumes: Perfume[];
@@ -17,6 +20,12 @@ function AdvisorReply({ intent, perfumes, isAdmin, onShowDetails }: Props & { in
   const result = useMemo(() => evaluateAdvisor(perfumes, intent), [perfumes, intent]);
   const [limit, setLimit] = useState(3);
   const [feedbackStatus, setFeedbackStatus] = useState("");
+  const [addedId, setAddedId] = useState<number>();
+  const { addToCart } = useCart();
+  const add = (perfume: Perfume) => {
+    addToCart(perfume);
+    setAddedId(perfume.id);
+  };
   const rate = async (perfume: Perfume, signal: "fit" | "no_fit" | "sold") => {
     try {
       const saved = await saveAdvisorFeedback({
@@ -37,6 +46,17 @@ function AdvisorReply({ intent, perfumes, isAdmin, onShowDetails }: Props & { in
         <div className="mt-1 space-y-0.5 text-xs leading-4 text-gray-600">
           {(match.reasons.length ? match.reasons : [match.reason]).map(reason => <p key={reason}>{reason}</p>)}
         </div>
+        {/* Products with options (aroma, color) need a choice first, so they only link to the detail. */}
+        {!match.perfume.variants?.length && <div className="mt-2 flex flex-wrap gap-2">
+          <button type="button" onClick={() => add(match.perfume)} aria-label={addedId === match.perfume.id ? `${match.perfume.name} agregado al carrito` : `Agregar ${match.perfume.name} al carrito`}
+            className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1A2238] px-3 text-xs font-semibold text-white hover:bg-[#25304F]">
+            {addedId === match.perfume.id ? <><Check size={14}/> Agregado</> : <><ShoppingBag size={14}/> Agregar</>}
+          </button>
+          <a href={buildWhatsappUrl(buildProductInquiryMessage(match.perfume))} target="_blank" rel="noopener noreferrer" aria-label={`Pedir ${match.perfume.name} por WhatsApp`}
+            className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#25D366] px-3 text-xs font-semibold text-white hover:bg-[#1EBE5A]">
+            <MessageCircle size={14}/> WhatsApp
+          </a>
+        </div>}
         <button onClick={() => onShowDetails(match.perfume)} className="mt-2 text-xs font-semibold text-[#1A2238] underline">Ver detalle</button>
         {isAdmin && <div className="mt-2 flex flex-wrap gap-1">
           {([["fit", "Encaja"], ["no_fit", "No encaja"], ["sold", "Se vendió"]] as const).map(([signal, label]) =>
@@ -45,6 +65,9 @@ function AdvisorReply({ intent, perfumes, isAdmin, onShowDetails }: Props & { in
       </div>
     </article>)}
     {feedbackStatus && <p role="status" className="text-xs">{feedbackStatus}</p>}
+    <span className="sr-only" aria-live="polite">
+      {addedId !== undefined && `${result.matches.find(m => m.perfume.id === addedId)?.perfume.name ?? "Perfume"} agregado al carrito`}
+    </span>
     {result.matches.length > limit && <button onClick={() => setLimit(n => n + 3)} className="rounded-full border border-[#D8CAB0] bg-white px-3 py-2 text-xs font-semibold text-[#1A2238]">Ver más</button>}
   </div>;
 }
@@ -74,6 +97,8 @@ export default function PerfumeAdvisor({ perfumes, isAdmin, onShowDetails }: Pro
     const next = parseAdvisorMessage(text, intent, perfumes);
     // Unsupported or ambiguous requests do not alter confirmed preferences.
     if (!next.unsupported && !next.ambiguous) setIntent(next);
+    // The owner's own tests would skew what customers really ask.
+    if (!isAdmin) logAdvisorQuery(text, next, evaluateAdvisor(perfumes, next).matches.length);
     setDraft("");
     setMessages(previous => [...previous, { role: "user", text }, { role: "advisor", intent: next }]);
   };
@@ -113,9 +138,10 @@ export default function PerfumeAdvisor({ perfumes, isAdmin, onShowDetails }: Pro
           <div ref={end}/>
         </div>
         <form onSubmit={submit} className="flex gap-2 border-t border-[#E8DDBF] bg-white p-3">
-          <input ref={input} value={draft} onChange={event => setDraft(event.target.value)} placeholder="Escribí lo que buscás..." aria-label="Mensaje al asesor" className="min-w-0 flex-1 rounded-full border border-[#DDD2B7] bg-[#FBF8F1] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#D4AF37]"/>
+          <input ref={input} value={draft} onChange={event => setDraft(event.target.value)} placeholder="Escribí lo que buscás..." aria-label="Mensaje al asesor" maxLength={300} className="min-w-0 flex-1 rounded-full border border-[#DDD2B7] bg-[#FBF8F1] px-4 py-3 text-base outline-none focus:ring-2 focus:ring-[#D4AF37] sm:text-sm"/>
           <button className="rounded-full bg-[#D4AF37] p-3 text-white" aria-label="Enviar"><Send size={17}/></button>
         </form>
+        <p className="bg-white px-4 pb-3 text-[11px] leading-4 text-gray-500">Guardamos tus mensajes para mejorar las recomendaciones. No escribas datos personales (nombre, teléfono o email).</p>
       </section>
     </div>}
   </>;
