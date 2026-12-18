@@ -17,7 +17,7 @@
     "import-redyves": "tsx scripts/import-redyves.ts",
     "fetch-redyves-variants": "tsx scripts/fetch-redyves-variants.ts",
     "sync-redyves-images": "tsx scripts/sync-redyves-images.ts",
-    "test:advisor": "node --import tsx --test scripts/advisor.test.ts",
+    "test:advisor": "node --import tsx --test scripts/advisor.test.ts scripts/advisor-phrases.test.ts",
     "audit:advisor": "node --import tsx scripts/audit-advisor.ts"
   },
   "dependencies": {
