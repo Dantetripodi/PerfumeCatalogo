@@ -15,6 +15,12 @@ export interface AdvisorIntent {
   immediate?: boolean;
   unsupported?: boolean;
   ambiguous?: boolean;
+  /** Customer asked for the cheapest options without a number ("barato", "económico"). */
+  cheap?: boolean;
+  /** The customer is buying a gift; enough to recommend once the gender question is answered. */
+  gift?: boolean;
+  /** A gift without a recipient gender: ask before guessing. */
+  clarify?: "gender";
   strictContext?: boolean;
   context: string[];
   profile: string[];
@@ -54,6 +60,12 @@ const nameKey = (name: string) => fold(name).replace(/\b\d+(?:[.,]\d+)?\s*ml\b/g
 const unique = (items: string[]) => [...new Set(items)];
 const empty = (): AdvisorIntent => ({ context: [], profile: [], avoid: [], excludedNotes: [], origins: {} });
 
+// Gift recipients imply the perfume's gender. Text is already accent-folded.
+// "mi viejo"/"mi vieja" need the possessive so "perfume viejo" does not match.
+const MALE_RECIPIENT = "novio|esposo|marido|papa|papi|padre|mi viejo|suegro|hermano|hijo|abuelo|tio|primo|para (?:mi |un )?amigo|senor|dia del padre";
+const FEMALE_RECIPIENT = "novia|esposa|mama|mami|mi madre|tu madre|su madre|mi vieja|suegra|hermana|hija|abuela|tia|prima|para (?:mi |una )?amiga|senora|nena|dia de la madre";
+const RELATIVE = MALE_RECIPIENT + "|" + FEMALE_RECIPIENT;
+
 function parseAmount(raw: string, unit?: string) {
   const n = Number(raw.replace(/[.,]/g, ""));
   if (unit) return n * 1000;
@@ -74,6 +86,7 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
     : empty();
   intent.ambiguous = false;
   intent.unsupported = false;
+  delete intent.clarify;
   const normalizedNameQuery = nameKey(text);
   const direct = perfumes.filter(p => isEligible(p) && nameKey(p.name).length >= 3 &&
     word(normalizedNameQuery, nameKey(p.name)))
@@ -99,13 +112,18 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
   if (/\b(?:sin presupuesto|quita(?:r)? (?:el )?precio|ignora(?:r)? (?:el )?precio)\b/.test(text)) delete intent.price;
   if (/\b(?:cualquiera|sin genero|sin preferencia de genero)\b/.test(text)) delete intent.gender;
 
+  // "mi hermana de 16" states an age, not a budget.
+  text = text.replace(new RegExp('\\b(' + RELATIVE + ')\\s+de\\s+\\d{1,2}(?:\\s*anos)?\\b(?!\\s*(?:mil|k|lucas?|pesos))', "g"), "$1");
+  // A bare amount is a budget ceiling; only an explicit "exacto"/"justo" asks for that exact price.
+  const amountKind: PriceRule["kind"] = /\b(exacto|exacta|exactamente|justo)\b/.test(text) ? "exact" : "max";
   const amount = '(\\d+(?:[.,]\\d{3})?)(?:\\s*(mil|k|lucas?))?';
   const range = new RegExp('\\bentre\\s+\\$?\\s*' + amount + '\\s+(?:y|a)\\s+\\$?\\s*' + amount + '\\b').exec(text);
-  const bound = new RegExp('\\b(hasta|maximo|maxima|tope(?: de)?|menos de|mas barato que|menor (?:a|que)|presupuesto(?: de)?)\\s*\\$?\\s*' + amount + '\\b').exec(text);
+  const bound = new RegExp('\\b(hasta|maximo|maxima|tope(?: de)?|menos de|mas barato que|menor (?:a|que)|presupuesto(?: de)?|no mas de|como mucho|como maximo|a lo sumo)\\s*\\$?\\s*' + amount + '\\b').exec(text);
   const explicit = new RegExp('\\$\\s*' + amount + '\\b|\\b' + amount + '\\s*(?:pesos|ars)\\b').exec(text);
-  const abbreviated = new RegExp('(?:^|\\s)(\\d{2}|\\d{5,})(?:\\s*(mil|k|lucas?))?(?=\\s|$)').exec(text);
-  const contextCue = /\b(verano|invierno|otono|primavera|calor|frio|para|precio|pesos|presupuesto|de)\b/.test(text);
-  const sizeOrAge = /\b\d+\s*(ml|anos|edad|cm)\b|\b(edad|tengo)\s+\d+\b/.test(text);
+  const abbreviated = new RegExp('(?:^|\\s)(\\d{2}|\\d{5,}|\\d{2,3}[.,]\\d{3})(?:\\s*(mil|k|lucas?))?(?=[\\s,.;!?]|$)').exec(text);
+  const contextCue = /\b(verano|invierno|otono|primavera|calor|frio|para|precio|pesos|presupuesto|de|tengo|dispongo|justo|exacto|exacta|exactamente)\b/.test(text);
+  // "tengo 50 mil" is money; "tengo 16" or "100 ml" is not.
+  const sizeOrAge = /\b\d+\s*(ml|anos|edad|cm)\b|\bedad\s+\d+\b|\btengo\s+\d{1,3}\b(?![.,]\d{3})(?!\s*(?:mil|k|lucas?|pesos)\b)/.test(text);
   if (range) {
     intent.price = { kind: "range", amount: parseAmount(range[1], range[2] || range[4]), upper: parseAmount(range[3], range[4]) };
     if (intent.price.amount > intent.price.upper!) [intent.price.amount, intent.price.upper] = [intent.price.upper!, intent.price.amount];
@@ -116,13 +134,20 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
   } else if (explicit) {
     const raw = explicit[1] ?? explicit[3];
     const unit = explicit[2] ?? explicit[4];
-    intent.price = { kind: "exact", amount: !unit ? Number(raw.replace(/[.,]/g, "")) : parseAmount(raw, unit) };
+    intent.price = { kind: amountKind, amount: !unit ? Number(raw.replace(/[.,]/g, "")) : parseAmount(raw, unit) };
     text = text.replace(explicit[0], " ");
-  } else if (abbreviated && !sizeOrAge && (contextCue || abbreviated[2] || /^\s*\d+\s*$/.test(text))) {
-    intent.price = { kind: "exact", amount: parseAmount(abbreviated[1], abbreviated[2]) };
+  } else if (abbreviated && !sizeOrAge && (contextCue || abbreviated[2] || /^\s*[\d.,]+\s*$/.test(text))) {
+    intent.price = { kind: amountKind, amount: parseAmount(abbreviated[1], abbreviated[2]) };
     text = text.replace(abbreviated[0], " ");
   } else if (sizeOrAge || (abbreviated && !contextCue)) intent.ambiguous = true;
-  if (intent.price) intent.origins.price = "explicit";
+  if (intent.price) {
+    intent.origins.price = "explicit";
+    delete intent.cheap;
+  }
+  if (/\b(barat[oa]s?|economic[oa]s?|accesibles?)\b/.test(text)) {
+    intent.cheap = true;
+    intent.origins.cheap = "explicit";
+  }
 
   // Remove negative clauses before matching positive preferences.
   const negative = /\b(?:sin|evitar|evita|no quiero|no me gusta(?:n)?)\s+([^,.;]+?)(?=\s+(?:para|pero|con|en|y)\b|[,.;]|$)/g;
@@ -145,9 +170,23 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
     intent[key] = value;
     intent.origins[key] = "explicit";
   };
-  if (/\b(masculinos?|hombres?|varon|varones|caballeros?)\b|\bpara el\s*$/.test(text)) set("gender", "masculino");
+  // "para él" anywhere ("para él, algo fresco"), but not "para el verano".
+  const forHim = /\bpara el(?=\s*(?:$|[,.;!?])|\s+(?:algo|un|una|y)\b)/.test(text);
+  if (/\b(masculinos?|hombres?|varon|varones|caballeros?)\b/.test(text) || forHim) set("gender", "masculino");
   else if (/\b(femeninos?|mujer|mujeres|damas?)\b|\bpara ella\b/.test(text)) set("gender", "femenino");
   else if (/\bunisex\b/.test(text)) set("gender", "unisex");
+  else {
+    const forMan = new RegExp('\\b(' + MALE_RECIPIENT + ')\\b').test(text);
+    const forWoman = new RegExp('\\b(' + FEMALE_RECIPIENT + ')\\b').test(text);
+    // "para mi mamá y mi papá" names both: leave gender open so a gift asks instead of guessing.
+    if (forMan !== forWoman) set("gender", forMan ? "masculino" : "femenino");
+  }
+  if (/\b(regalo|regalar|regalarle|regalito)\b/.test(text)) {
+    intent.gift = true;
+    if (!intent.gender) intent.clarify = "gender";
+  }
+  // Gift dates are not a time of day: "día del padre" must not mean daytime.
+  text = text.replace(/\bdia (?:del padre|de la madre|de los enamorados|del nino|de la mujer)\b/g, " ");
   const seasons: [RegExp, NonNullable<AdvisorIntent["season"]>][] = [
     [/\b(verano|estival)\b/, "summer"], [/\bprimavera\b/, "spring"],
     [/\botono\b/, "autumn"], [/\binvierno\b/, "winter"]
@@ -168,7 +207,7 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
     set("climate", climate);
   }
   const occasions: [RegExp, NonNullable<AdvisorIntent["occasion"]>][] = [
-    [/\b(cita|cena romantica)\b/, "date"], [/\b(almuerzo|comida|restaurante|cenar|cena)\b/, "meal"],
+    [/\b(cita|cena romantica|aniversario|san valentin|enamorados)\b/, "date"], [/\b(almuerzo|comida|restaurante|cenar|cena)\b/, "meal"],
     [/\b(oficina|trabajo|laburo|facultad|estudio)\b/, "office"],
     [/\b(fiesta|boliche|discoteca)\b/, "party"], [/\b(casual|diario|dia a dia)\b/, "casual"]
   ];
@@ -189,6 +228,37 @@ export function parseAdvisorMessage(message: string, previous?: AdvisorIntent, p
   }
   intent.context = [intent.season, intent.climate, intent.occasion, intent.time].filter((v): v is NonNullable<typeof v> => !!v);
   return intent;
+}
+
+// "barato" nudges the cheapest candidates up without overriding a clearly better aroma fit.
+const CHEAP_BONUS = 8;
+function applyCheapBonus(matches: AdvisorMatch[], intent: AdvisorIntent) {
+  if (!intent.cheap) return;
+  const prices = matches.map(m => m.perfume.price).filter((p): p is number => typeof p === "number");
+  if (!prices.length) return;
+  const min = Math.min(...prices);
+  const spread = Math.max(...prices) - min;
+  for (const match of matches) {
+    const price = match.perfume.price;
+    if (typeof price === "number") match.score += CHEAP_BONUS * (spread ? 1 - (price - min) / spread : 1);
+  }
+}
+
+// Business rule: a customer who states a budget expects options in that range.
+// Among the good fits (within GOOD_FIT_MARGIN of the best aroma score), the one
+// closest to the budget leads; a poor fit never wins on price alone.
+const GOOD_FIT_MARGIN = 15;
+function rankMatches(matches: AdvisorMatch[], intent: AdvisorIntent) {
+  const byScore = (a: AdvisorMatch, b: AdvisorMatch) =>
+    b.score - a.score || b.coverage - a.coverage || a.perfume.id - b.perfume.id;
+  if (intent.price?.kind !== "max" || !matches.length) return matches.sort(byScore);
+  const best = Math.max(...matches.map(m => m.score));
+  const goodFit = (m: AdvisorMatch) => m.score >= best - GOOD_FIT_MARGIN;
+  const price = (m: AdvisorMatch) => typeof m.perfume.price === "number" ? m.perfume.price : 0;
+  return matches.sort((a, b) =>
+    Number(goodFit(b)) - Number(goodFit(a)) ||
+    (goodFit(a) ? price(b) - price(a) : 0) ||
+    byScore(a, b));
 }
 
 function affinity(perfume: Perfume, weights: Record<string, number>) {
@@ -229,7 +299,8 @@ export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): Adv
   if (intent.unsupported) return { matches: [], discarded, reply: "Por ahora asesoro sobre perfumes personales grandes y Jacques Ryon. Para otras líneas, usá la búsqueda del catálogo." };
   if (intent.ambiguous) return { matches: [], discarded, reply: "¿Ese número es un precio en pesos o el tamaño del frasco?" };
   if (intent.immediate) return { matches: [], discarded, reply: "No puedo verificar stock propio ni entrega inmediata. La disponibilidad del proveedor indica posibilidad de pedido." };
-  if (!intent.name && !intent.price && !intent.gender && !intent.context.length && !intent.profile.length &&
+  if (intent.clarify === "gender") return { matches: [], discarded, reply: "¡Buena idea regalar un perfume! ¿Es para hombre, para mujer o te da igual?" };
+  if (!intent.name && !intent.price && !intent.cheap && !intent.gift && !intent.gender && !intent.context.length && !intent.profile.length &&
       !intent.avoid.length && !intent.excludedNotes.length && !intent.intensity) {
     return { matches: [], discarded, reply: "¿Qué aromas, ocasión o presupuesto tenés en mente?" };
   }
@@ -318,7 +389,8 @@ export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): Adv
           : intent.avoid.length ? "Se ordena según la presencia de las facetas que preferís evitar."
           : "Producto elegible del catálogo.") });
   }
-  result.sort((a, b) => b.score - a.score || b.coverage - a.coverage || a.perfume.id - b.perfume.id);
+  applyCheapBonus(result, intent);
+  rankMatches(result, intent);
   // Prefer distinct names among similarly ranked candidates.
   const ranked: AdvisorMatch[] = [];
   const remaining = [...result];
@@ -335,6 +407,8 @@ export function evaluateAdvisor(perfumes: Perfume[], intent: AdvisorIntent): Adv
     ? "Estas opciones pueden encajar con lo que buscás. Las notas son las declaradas en el catálogo."
     : intent.price?.kind === "exact"
       ? `No encontré opciones verificables a $${intent.price.amount.toLocaleString("es-AR")} con esos criterios. Podés cambiar el precio o pedir un rango.`
+      : intent.price?.kind === "max"
+        ? `No encontré opciones verificables hasta $${intent.price.amount.toLocaleString("es-AR")} con esos criterios. Probá subir un poco el presupuesto o cambiar alguna preferencia.`
       : "No encontré coincidencias verificables con esos criterios. Probá cambiar el presupuesto o alguna preferencia.";
   return { matches: ranked, discarded, reply: ranked.length
     ? reply + (intent.excludedNotes.length ? " La exclusión se basa en las notas declaradas; no garantiza ausencia de ingredientes." : "") +

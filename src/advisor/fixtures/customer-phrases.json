@@ -1,0 +1,62 @@
+{
+  "description": "Customer phrase set for the perfume advisor. Each case lists only the AdvisorIntent fields that MUST match; unlisted fields are not checked. Fields marked as proposed (inspiredBy, budget 'max' for bare amounts, clarify) are not implemented yet. Built from web research on what Argentine customers ask (Dec 2026): budget-first questions, gifts by relationship, 'similar to <famous perfume>', sweet vs fresh, longevity, Arabic perfumes.",
+  "cases": [
+    { "id": "budget-01", "category": "budget", "phrase": "$40.000 verano", "expect": { "price": { "kind": "max", "amount": 40000 }, "season": "summer" } },
+    { "id": "budget-02", "category": "budget", "phrase": "algo de 40 lucas", "expect": { "price": { "kind": "max", "amount": 40000 } } },
+    { "id": "budget-03", "category": "budget", "phrase": "tengo 50 mil", "expect": { "price": { "kind": "max", "amount": 50000 }, "ambiguous": false } },
+    { "id": "budget-04", "category": "budget", "phrase": "no más de 55000", "expect": { "price": { "kind": "max", "amount": 55000 } } },
+    { "id": "budget-05", "category": "budget", "phrase": "como mucho 30 mil para hombre", "expect": { "price": { "kind": "max", "amount": 30000 }, "gender": "masculino" } },
+    { "id": "budget-06", "category": "budget", "phrase": "entre 20 y 45 mil", "expect": { "price": { "kind": "range", "amount": 20000, "upper": 45000 } } },
+    { "id": "budget-07", "category": "budget", "phrase": "algo barato que huela bien", "expect": { "cheap": true } },
+    { "id": "budget-08", "category": "budget", "phrase": "el más económico que tengas de mujer", "expect": { "cheap": true, "gender": "femenino" } },
+    { "id": "budget-09", "category": "budget", "phrase": "50.000", "expect": { "price": { "kind": "max", "amount": 50000 } } },
+
+    { "id": "gift-01", "category": "gift", "phrase": "regalo para mi novia", "expect": { "gender": "femenino" } },
+    { "id": "gift-02", "category": "gift", "phrase": "algo para mi viejo", "expect": { "gender": "masculino" } },
+    { "id": "gift-03", "category": "gift", "phrase": "para el día del padre, algo clásico", "expect": { "gender": "masculino", "time": null } },
+    { "id": "gift-04", "category": "gift", "phrase": "regalo para mi mamá que le gustan los florales", "expect": { "gender": "femenino", "profile": ["floral"] } },
+    { "id": "gift-05", "category": "gift", "phrase": "para mi novio, algo que dure", "expect": { "gender": "masculino" } },
+    { "id": "gift-06", "category": "gift", "phrase": "un regalo, no sé qué le gusta", "expect": { "clarify": "gender" } },
+    { "id": "gift-07", "category": "gift", "phrase": "para mi suegra hasta 45 mil", "expect": { "gender": "femenino", "price": { "kind": "max", "amount": 45000 } } },
+    { "id": "gift-08", "category": "gift", "phrase": "para mi hermana de 16 algo frutal", "expect": { "gender": "femenino", "profile": ["frutal"] } },
+    { "id": "gift-09", "category": "gift", "phrase": "para él, algo fresco", "expect": { "gender": "masculino", "profile": ["fresco"] } },
+    { "id": "gift-10", "category": "gift", "phrase": "algo para mi esposa para el aniversario", "expect": { "gender": "femenino", "occasion": "date" } },
+
+    { "id": "dupe-01", "category": "inspired-by", "phrase": "tenés algo parecido al Sauvage?", "expect": { "inspiredBy": "sauvage" } },
+    { "id": "dupe-02", "category": "inspired-by", "phrase": "busco uno tipo Good Girl", "expect": { "inspiredBy": "good girl" } },
+    { "id": "dupe-03", "category": "inspired-by", "phrase": "algo similar a La Vie Est Belle", "expect": { "inspiredBy": "la vie est belle" } },
+    { "id": "dupe-04", "category": "inspired-by", "phrase": "el que es como el Acqua di Gio", "expect": { "inspiredBy": "acqua di gio" } },
+    { "id": "dupe-05", "category": "inspired-by", "phrase": "parecido al 212 VIP men", "expect": { "inspiredBy": "212 vip men", "gender": "masculino" } },
+    { "id": "dupe-06", "category": "inspired-by", "phrase": "tenés el Yara?", "expect": { "name": "yara" } },
+    { "id": "dupe-07", "category": "inspired-by", "phrase": "quiero algo como el Invictus pero más barato", "expect": { "inspiredBy": "invictus" } },
+
+    { "id": "taste-01", "category": "taste", "phrase": "algo dulce pero que no sea empalagoso", "expect": { "profile": ["dulce"], "intensity": "suave" } },
+    { "id": "taste-02", "category": "taste", "phrase": "no muy dulce", "expect": { "avoid": ["dulce"] } },
+    { "id": "taste-03", "category": "taste", "phrase": "algo con vainilla", "expect": { "profile": ["vainilla"] } },
+    { "id": "taste-04", "category": "taste", "phrase": "sin vainilla ni coco", "expect": { "excludedNotes": ["vainilla", "coco"] } },
+    { "id": "taste-05", "category": "taste", "phrase": "fresco para el verano, citrico", "expect": { "profile": ["fresco", "citrico"], "season": "summer" } },
+    { "id": "taste-06", "category": "taste", "phrase": "olor a limpio, tipo recién bañado", "expect": { "profile": ["fresco"] } },
+    { "id": "taste-07", "category": "taste", "phrase": "algo amaderado y especiado para invierno", "expect": { "profile": ["amaderado", "especiado"], "season": "winter" } },
+    { "id": "taste-08", "category": "taste", "phrase": "un árabe dulce tipo vainilla y café", "expect": { "profile": ["dulce"] } },
+    { "id": "taste-09", "category": "taste", "phrase": "no quiero nada floral", "expect": { "avoid": ["floral"] } },
+    { "id": "taste-10", "category": "taste", "phrase": "frescp para vrano", "expect": { "profile": ["fresco"], "season": "summer" } },
+
+    { "id": "intensity-01", "category": "intensity", "phrase": "algo que dure todo el día", "expect": { "intensity": "intensa" } },
+    { "id": "intensity-02", "category": "intensity", "phrase": "un perfume dulce, no tan intenso", "expect": { "profile": ["dulce"], "intensity": "suave" } },
+    { "id": "intensity-03", "category": "intensity", "phrase": "que se sienta, con mucha estela", "expect": { "intensity": "intensa" } },
+    { "id": "intensity-04", "category": "intensity", "phrase": "suave para la oficina", "expect": { "intensity": "suave", "occasion": "office" } },
+
+    { "id": "occasion-01", "category": "occasion", "phrase": "para salir de noche", "expect": { "time": "night" } },
+    { "id": "occasion-02", "category": "occasion", "phrase": "para una cita, algo seductor", "expect": { "occasion": "date" } },
+    { "id": "occasion-03", "category": "occasion", "phrase": "para usar todos los días al trabajo", "expect": { "occasion": "office" } },
+    { "id": "occasion-04", "category": "occasion", "phrase": "para un casamiento de noche", "expect": { "occasion": "party", "time": "night" } },
+    { "id": "occasion-05", "category": "occasion", "phrase": "para mañana a la tarde", "expect": { "time": "afternoon" } },
+
+    { "id": "gender-01", "category": "gender", "phrase": "no quiero masculino", "expect": { "gender": "femenino" } },
+    { "id": "gender-02", "category": "gender", "phrase": "algo unisex fresco", "expect": { "gender": "unisex", "profile": ["fresco"] } },
+    { "id": "gender-03", "category": "gender", "phrase": "para mujer, verano, hasta 50 lucas", "expect": { "gender": "femenino", "season": "summer", "price": { "kind": "max", "amount": 50000 } } },
+
+    { "id": "combo-01", "category": "combo", "phrase": "regalo para mi novia, algo dulce pero que no sea empalagoso, para salir de noche", "expect": { "gender": "femenino", "profile": ["dulce"], "time": "night" } },
+    { "id": "combo-02", "category": "combo", "phrase": "hombre, fresco, para la oficina, máximo 45 mil", "expect": { "gender": "masculino", "profile": ["fresco"], "occasion": "office", "price": { "kind": "max", "amount": 45000 } } }
+  ]
+}

@@ -26,21 +26,69 @@ test("knowledge valid and profiles rely on declared notes only", () => {
   assert.equal(buildProfile(product({ notes: { top: ["Bergamota", "Desconocida"], middle: [], base: [] } })).coverage, 0.5);
 });
 
-test("price grammar distinguishes exact, inclusive, strict, range and pesos", () => {
+test("price grammar: bare amounts are budgets; exact only when stated", () => {
   for (const q of ["40 verano", "de 40 para verano", "40 mil verano", "$40.000 verano"]) {
-    assert.deepEqual(parse(q).price, { kind: "exact", amount: 40000 }, q);
+    assert.deepEqual(parse(q).price, { kind: "max", amount: 40000 }, q);
   }
-  assert.deepEqual(parse("55k para el calor").price, { kind: "exact", amount: 55000 });
+  assert.deepEqual(parse("justo 40 mil verano").price, { kind: "exact", amount: 40000 });
+  assert.deepEqual(parse("55k para el calor").price, { kind: "max", amount: 55000 });
   assert.deepEqual(parse("máximo 55 lucas").price, { kind: "max", amount: 55000 });
   assert.deepEqual(parse("más barato que 55").price, { kind: "lt", amount: 55000 });
   assert.deepEqual(parse("entre 45 y 55").price, { kind: "range", amount: 45000, upper: 55000 });
-  assert.deepEqual(parse("40 pesos").price, { kind: "exact", amount: 40 });
+  assert.deepEqual(parse("40 pesos").price, { kind: "max", amount: 40 });
   assert.equal(parse("100 ml").ambiguous, true);
+  assert.equal(parse("tengo 16").ambiguous, true);
+  assert.equal(parse("para mi hermana de 16").price, undefined);
   const list = [40000, 45000, 55000, 60000, "Consultar" as const].map((price, i) => product({ id: i + 1, price }));
   assert.deepEqual(matches("hasta 55", list).map(m => m.perfume.price).sort(), [40000, 45000, 55000]);
   assert.deepEqual(matches("más barato que 55", list).map(m => m.perfume.price).sort(), [40000, 45000]);
   assert.deepEqual(matches("entre 45 y 55", list).map(m => m.perfume.price).sort(), [45000, 55000]);
-  assert.equal(matches("55 verano", list).every(m => m.perfume.price === 55000), true);
+  assert.equal(matches("55 verano", list).every(m => typeof m.perfume.price === "number" && m.perfume.price <= 55000), true);
+  assert.deepEqual(matches("justo 55", list).map(m => m.perfume.price), [55000]);
+});
+
+test("with a budget, good fits near it lead, but a poor fit never wins on price alone", () => {
+  // In the local catalog "$55.000 verano" used to lead with an $18.000 Jacques 50ml.
+  const top = matches("$55.000 verano", perfumes)[0].perfume.price;
+  assert.ok(typeof top === "number" && top >= 45000, `top result costs ${top}`);
+  const fresh = product({ id: 1, price: 45000, notes: { top: ["Bergamota", "Limón"], middle: ["Lavanda"], base: ["Vetiver"] } });
+  // Only one fresh note out of eight: a weak fit, even though it sits right at the budget.
+  const sweet = product({ id: 2, price: 55000,
+    notes: { top: ["Bergamota", "Canela", "Pimienta"], middle: ["Rosa", "Jazmín"], base: ["Vainilla", "Caramelo", "Ámbar"] } });
+  assert.equal(matches("fresco hasta 55 mil", [sweet, fresh])[0].perfume.id, 1);
+});
+
+test("a budget favors options close to it; 'barato' favors the cheapest", () => {
+  const list = [18000, 45000, 55000].map((price, i) => product({ id: i + 1, price }));
+  assert.equal(matches("hasta 55 mil", list)[0].perfume.price, 55000);
+  assert.equal(matches("algo barato", list)[0].perfume.price, 18000);
+});
+
+test("a gift without a recipient asks before guessing", () => {
+  const result = evaluateAdvisor([product()], parse("un regalo, no sé qué le gusta"));
+  assert.equal(result.matches.length, 0);
+  assert.match(result.reply, /hombre, para mujer/);
+  const answered = parseAdvisorMessage("para mujer", parse("un regalo"));
+  assert.equal(answered.clarify, undefined);
+  assert.equal(answered.gender, "femenino");
+  assert.equal(parse("para el verano").gender, undefined);
+  // Words that look like recipients but are not.
+  assert.equal(parse("madre perla y vainilla").gender, undefined);
+  assert.equal(parse("un amigo me lo recomendó, quiero algo dulce").gender, undefined);
+  assert.equal(parse("perfume para el que sale de noche").gender, undefined);
+  assert.equal(parse("para mi amiga, algo floral").gender, "femenino");
+  // Two recipients of different genders: ask instead of picking one.
+  const both = parse("regalo para mi mamá y mi papá");
+  assert.equal(both.gender, undefined);
+  assert.equal(both.clarify, "gender");
+  assert.deepEqual(parse("tengo 50000").price, { kind: "max", amount: 50000 });
+  // The question offers "te da igual", so that answer must show results of any gender.
+  const list = [product({ id: 1, gender: "femenino" }), product({ id: 2, gender: "masculino" })];
+  for (const answer of ["te da igual", "me da igual", "cualquiera"]) {
+    const anyGender = parseAdvisorMessage(answer, parse("un regalo"));
+    assert.equal(anyGender.gender, undefined, answer);
+    assert.equal(evaluateAdvisor(list, anyGender).matches.length, 2, answer);
+  }
 });
 
 test("eligibility follows new catalog entries, collection and size", () => {
@@ -63,7 +111,7 @@ test("corrections replace context, exclusions are hard only for declared notes",
   const first = parse("40 verano masculino");
   const next = parseAdvisorMessage("no, mejor otoño y de 50", first);
   assert.equal(next.season, "autumn");
-  assert.deepEqual(next.price, { kind: "exact", amount: 50000 });
+  assert.deepEqual(next.price, { kind: "max", amount: 50000 });
   assert.equal(next.gender, "masculino");
   assert.equal(first.season, "summer");
   assert.deepEqual(parse("no empalagoso").avoid, ["dulce"]);
@@ -109,13 +157,15 @@ test("unknown, sold-out, gender, name and changing prices remain honest", () => 
   assert.equal(matches("verano", [product({ notes: { top: ["Bergamota"], middle: [], base: [] }, supplierAvailability: "not-listed" })]).length, 0);
 });
 
-test("local catalog exact price results follow current inventory", () => {
+test("local catalog budget results follow current inventory", () => {
   const eligible = perfumes.filter(isEligible);
   for (const price of [40000, 55000]) {
     const result = matches(`${price / 1000} verano`, perfumes);
-    assert.ok(result.every(m => m.perfume.price === price && m.reasons.length > 0));
-    if (!eligible.some(p => p.price === price)) assert.equal(result.length, 0);
+    assert.ok(result.every(m => typeof m.perfume.price === "number" && m.perfume.price <= price && m.reasons.length > 0));
+    if (!eligible.some(p => typeof p.price === "number" && p.price <= price)) assert.equal(result.length, 0);
   }
+  // The "$40.000 verano" chip used to return nothing because 40000 was read as an exact price.
+  assert.ok(matches("$40.000 verano", perfumes).length > 0);
 });
 
 test("standalone searches clear old filters while explicit follow-ups retain them", () => {
@@ -134,7 +184,7 @@ test("standalone searches clear old filters while explicit follow-ups retain the
   const changed = parseAdvisorMessage("no, mejor invierno", parse("55 verano hace calor"));
   assert.equal(changed.season, "winter");
   assert.equal(changed.climate, undefined);
-  assert.deepEqual(changed.price, { kind: "exact", amount: 55000 });
+  assert.deepEqual(changed.price, { kind: "max", amount: 55000 });
   assert.equal(parseAdvisorMessage("y hace frío", priced).season, undefined);
 });
 
